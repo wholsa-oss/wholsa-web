@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wholsa — Better sourcing. Better business.</title>
+
+  <!-- Typography: Unified Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: '#010205',
+            wholsaRed: '#FA312B',
+            sage: {
+              50: '#FAFAFA',
+              100: '#F5F5F5',
+              200: '#E5E5E5',
+              300: '#D4D4D4',
+              400: '#A3A3A3',
+              500: '#737373',
+              600: '#525252',
+              700: '#404040',
+            },
+          },
+          boxShadow: {
+            mac: '0 10px 35px -10px rgba(1, 2, 5, 0.06), 0 2px 10px -2px rgba(1, 2, 5, 0.03)',
+            macHover: '0 22px 45px -12px rgba(1, 2, 5, 0.11), 0 4px 14px -2px rgba(1, 2, 5, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Clean MAC neutral gallery canvas */
+    body {
+      background-color: #FAFAFA;
+      background-image: linear-gradient(180deg, #FAFAFA 0%, #F4F4F5 50%, #FAFAFA 100%);
+      color: #010205;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       HANGING VERTICAL CLOTH "WE ARE COMING SOON" BANNER
+       ===================================================================== */
+    #coming-soon-cloth-wrap {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    #coming-soon-cloth-wrap.hoisted {
+      transform: translate(-50%, -120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cloth-rig {
+      pointer-events: auto;
+      transform-origin: top center;
+      animation: cloth-breeze-sway 5.6s ease-in-out infinite;
+    }
+
+    .cloth-rig:hover {
+      animation-play-state: paused;
+    }
+
+    .cloth-fabric {
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(0, 0, 0, 0.03) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        linear-gradient(168deg, #F5B81D 0%, #E7A30B 52%, #D48E06 100%);
+      box-shadow:
+        0 28px 55px -14px rgba(1, 2, 5, 0.38),
+        0 10px 24px -8px rgba(1, 2, 5, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+      transform-origin: top center;
+      animation: cloth-ripple 4.2s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .cloth-rig:hover .cloth-fabric,
+    .cloth-rig:hover .cloth-wave-overlay {
+      animation-play-state: paused;
+    }
+
+    .cloth-wave-overlay {
+      position: absolute;
+      inset: -30% -20%;
+      background: linear-gradient(
+        175deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.22) 34%,
+        rgba(0, 0, 0, 0.09) 46%,
+        rgba(255, 255, 255, 0.16) 60%,
+        transparent 76%
+      );
+      pointer-events: none;
+      animation: cloth-wave-sweep 4.4s ease-in-out infinite;
+    }
+
+    @keyframes cloth-breeze-sway {
+      0%   { transform: rotate(-1.35deg) translateX(-2px); }
+      25%  { transform: rotate(0.95deg) translateX(2px); }
+      50%  { transform: rotate(1.45deg) translateX(3px); }
+      75%  { transform: rotate(-0.75deg) translateX(-1px); }
+      100% { transform: rotate(-1.35deg) translateX(-2px); }
+    }
+
+    @keyframes cloth-ripple {
+      0%, 100% { transform: perspective(700px) rotateX(1.2deg) skewX(-0.4deg); }
+      50%      { transform: perspective(700px) rotateX(-2.2deg) skewX(0.6deg); }
+    }
+
+    @keyframes cloth-wave-sweep {
+      0%   { transform: translateY(-35%) rotate(-2deg); opacity: 0.65; }
+      50%  { transform: translateY(28%) rotate(2deg); opacity: 0.9; }
+      100% { transform: translateY(-35%) rotate(-2deg); opacity: 0.65; }
+    }
+
+    /* =====================================================================
+       HERO CHART BARS + CATEGORY MARQUEE + CARD MICRO-ANIMATIONS
+       ===================================================================== */
+    @keyframes bar-grow {
+      0% { transform: scaleY(0.25); opacity: 0.4; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+    .hero-bar {
+      transform-origin: bottom;
+      animation: bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 34s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* MAC Editorial Card Hover */
+    .mac-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+    .mac-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 22px 45px -12px rgba(1, 2, 5, 0.10), 0 4px 14px -2px rgba(1, 2, 5, 0.04);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cloth-rig,
+      .cloth-fabric,
+      .cloth-wave-overlay,
+      .marquee-track,
+      .hero-bar {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- =======================================================================
+       HANGING VERTICAL CLOTH "WE ARE COMING SOON" BANNER
+       ======================================================================= -->
+  <div id="coming-soon-cloth-wrap" role="dialog" aria-label="Wholsa Coming Soon Announcement">
+    <div class="cloth-rig flex flex-col items-center">
+      <!-- Twin Overhead Suspension Wires -->
+      <div class="w-[260px] sm:w-[310px] max-w-[82vw] flex justify-between px-4">
+        <div class="flex flex-col items-center">
+          <div class="w-[1.5px] h-7 sm:h-9 bg-gradient-to-b from-neutral-500 to-neutral-700"></div>
+          <div class="w-2.5 h-2.5 rounded-full border-2 border-neutral-600 bg-neutral-200 -mt-0.5"></div>
+        </div>
+        <div class="flex flex-col items-center">
+          <div class="w-[1.5px] h-7 sm:h-9 bg-gradient-to-b from-neutral-500 to-neutral-700"></div>
+          <div class="w-2.5 h-2.5 rounded-full border-2 border-neutral-600 bg-neutral-200 -mt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Top Wooden / Metal Dowel Rod -->
+      <div class="w-[334px] sm:w-[392px] max-w-[95vw] h-3 rounded-full bg-gradient-to-b from-neutral-700 via-neutral-900 to-neutral-800 shadow-md -mt-1 z-10 flex items-center justify-between px-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-neutral-400"></span>
+      </div>
+
+      <!-- Hanging Woven Cloth Body -->
+      <div class="cloth-fabric w-[320px] sm:w-[375px] max-w-[92vw] -mt-1 pt-5 pb-6 px-5 sm:px-6 text-center rounded-b-md">
+        <div class="cloth-wave-overlay"></div>
+
+        <!-- Subtle Dashed Cloth Stitch Border -->
+        <div class="relative z-10 border border-dashed border-amber-950/25 rounded-sm px-4 py-4 sm:py-5 flex flex-col items-center">
+          <!-- Close Button -->
+          <button
+            onclick="dismissClothBanner()"
+            aria-label="Close Coming Soon banner"
+            class="absolute -top-2.5 -right-2.5 w-8 h-8 rounded-full bg-obsidian text-white hover:bg-wholsaRed flex items-center justify-center shadow-md transition-colors cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+
+          <!-- Wholsa Mark -->
+          <div class="inline-flex items-center gap-2 bg-white/95 px-3 py-1.5 rounded-full shadow-sm mb-4">
+            <span class="w-5 h-5 rounded-[6px] bg-wholsaRed flex items-center justify-center shrink-0">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M12 1.5L13.9 8.4L20.2 4.8L16.3 10.8L22.8 12.6L16.2 14.3L19.8 20.4L13.7 16.5L12 22.8L10.3 16.5L4.2 20.4L7.8 14.3L1.2 12.6L7.7 10.8L3.8 4.8L10.1 8.4L12 1.5Z"/>
+              </svg>
+            </span>
+            <span class="text-xs font-extrabold tracking-tight text-obsidian">Wholsa</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">India B2B</span>
+          </div>
+
+          <!-- Bold Tilted Ribbon -->
+          <div class="relative mb-3.5 -rotate-2">
+            <div class="bg-obsidian text-white px-5 py-2 rounded-md shadow-lg border border-white/10">
+              <span class="block text-[10px] font-mono uppercase tracking-[0.22em] text-amber-300 mb-0.5">Pan-India Launch</span>
+              <span class="block font-display text-2xl sm:text-[26px] font-extrabold tracking-tight leading-none">WE ARE COMING SOON</span>
+            </div>
+          </div>
+
+          <!-- Megaphone Illustration -->
+          <div class="my-2.5 flex items-center justify-center">
+            <div class="w-20 h-20 rounded-full bg-amber-50/90 border-2 border-amber-950/15 shadow-inner flex items-center justify-center">
+              <svg width="46" height="46" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M10 21L33 11V35L10 25V21Z" fill="#010205"/>
+                <path d="M33 11L37 9.5V36.5L33 35V11Z" fill="#FA312B"/>
+                <rect x="6" y="19.5" width="5" height="7" rx="2" fill="#404040"/>
+                <path d="M14 26L17.5 36.5C18 38 19.6 38.7 21 38.2C22.4 37.7 23.1 36.2 22.6 34.8L20 27.5" stroke="#010205" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M40 18L44 15.5M41 23H45.5M40 28L44 30.5" stroke="#FA312B" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Copy -->
+          <p class="text-[13px] sm:text-sm font-semibold text-amber-950 leading-snug max-w-[260px] mt-1">
+            Verified Indian manufacturers, standardized ₹ INR quotes &amp; direct B2B sourcing.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-4 w-full space-y-2">
+            <button
+              onclick="dismissClothBanner(); navigate('/for-suppliers');"
+              class="w-full py-2.5 px-4 rounded-full bg-obsidian hover:bg-neutral-800 text-white text-xs sm:text-sm font-bold shadow-md transition-colors cursor-pointer"
+            >
+              Join Early Access &rarr;
+            </button>
+            <button
+              onclick="dismissClothBanner()"
+              class="w-full py-1.5 text-xs font-bold text-amber-950/80 hover:text-obsidian underline underline-offset-4 cursor-pointer"
+            >
+              Continue to website
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Weighted Hem Rod -->
+      <div class="w-[330px] sm:w-[386px] max-w-[94vw] h-2.5 rounded-full bg-gradient-to-b from-neutral-700 to-neutral-900 shadow-md -mt-1"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       TOP UTILITY BAR (wholsa.com)
+       ======================================================================= -->
+  <div class="bg-obsidian text-white/85 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 truncate">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <span class="font-medium truncate">India’s business sourcing marketplace</span>
+        <span class="hidden md:inline text-white/30">|</span>
+        <span class="hidden md:inline text-white/65">Early Access Preview &middot; Pan-India B2B</span>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="mailto:hello@wholsa.com" class="hover:text-white transition-colors font-medium">hello@wholsa.com</a>
+        <button onclick="reopenClothBanner()" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 hover:text-amber-200 transition-colors">
+          Launch Notice
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       STICKY HEADER (wholsa.com navigation + official logo)
+       ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-[#FAFAFA]/90 backdrop-blur-md border-b border-black/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-3">
+      <!-- Official Wholsa Starburst Logo -->
+      <button onclick="navigate('/')" class="flex items-center gap-2.5 group focus:outline-none shrink-0" aria-label="Wholsa Home">
+        <span class="w-9 h-9 rounded-[11px] bg-wholsaRed flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+            <path d="M12 1.5L13.9 8.4L20.2 4.8L16.3 10.8L22.8 12.6L16.2 14.3L19.8 20.4L13.7 16.5L12 22.8L10.3 16.5L4.2 20.4L7.8 14.3L1.2 12.6L7.7 10.8L3.8 4.8L10.1 8.4L12 1.5Z"/>
+          </svg>
+        </span>
+        <span class="font-display text-[22px] sm:text-2xl font-extrabold tracking-[-0.03em] text-obsidian">Wholsa</span>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+        <button data-nav="categories" onclick="navigateToCategories()" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-sage-600 hover:text-obsidian hover:bg-black/[0.04] transition-colors">
+          Categories
+        </button>
+        <button data-nav="/directory" onclick="navigate('/directory')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-sage-600 hover:text-obsidian hover:bg-black/[0.04] transition-colors">
+          Find Suppliers
+        </button>
+        <button data-nav="/how-it-works" onclick="navigate('/how-it-works')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-sage-600 hover:text-obsidian hover:bg-black/[0.04] transition-colors">
+          How It Works
+        </button>
+        <button data-nav="/trust" onclick="navigate('/trust')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-sage-600 hover:text-obsidian hover:bg-black/[0.04] transition-colors">
+          Trust &amp; Verification
+        </button>
+        <button data-nav="/for-suppliers" onclick="navigate('/for-suppliers')" class="nav-link px-3.5 py-2 rounded-full text-sm font-semibold text-sage-600 hover:text-obsidian hover:bg-black/[0.04] transition-colors">
+          For Suppliers
+        </button>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button
+          onclick="navigate('/for-suppliers')"
+          class="hidden xl:inline-flex items-center px-4 py-2.5 rounded-full border border-black/15 bg-white hover:border-obsidian text-obsidian text-sm font-semibold transition-colors"
+        >
+          List Your Business
+        </button>
+        <button
+          onclick="navigate('/post-requirement')"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+        >
+          <span class="sm:hidden">Post RFQ</span>
+          <span class="hidden sm:inline">Post a Requirement</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          onclick="toggleMobileMenu(true)"
+          aria-label="Open menu"
+          class="lg:hidden p-2.5 rounded-full border border-black/10 bg-white text-obsidian hover:bg-sage-100 transition-colors"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MOBILE SLIDE-OUT DRAWER
+       ======================================================================= -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div onclick="toggleMobileMenu(false)" class="absolute inset-0 bg-obsidian/45 backdrop-blur-sm"></div>
+    <div class="absolute top-0 right-0 bottom-0 w-80 max-w-[86vw] bg-white shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-sage-200">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-[10px] bg-wholsaRed flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 1.5L13.9 8.4L20.2 4.8L16.3 10.8L22.8 12.6L16.2 14.3L19.8 20.4L13.7 16.5L12 22.8L10.3 16.5L4.2 20.4L7.8 14.3L1.2 12.6L7.7 10.8L3.8 4.8L10.1 8.4L12 1.5Z"/></svg>
+            </span>
+            <span class="font-display text-xl font-extrabold text-obsidian">Wholsa</span>
+          </div>
+          <button onclick="toggleMobileMenu(false)" aria-label="Close menu" class="p-2 rounded-full bg-sage-100 text-obsidian hover:bg-sage-200">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <nav class="mt-5 space-y-1">
+          <button onclick="toggleMobileMenu(false); navigate('/');" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-obsidian hover:bg-sage-100">Home</button>
+          <button onclick="toggleMobileMenu(false); navigateToCategories();" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-obsidian hover:bg-sage-100">Categories</button>
+          <button onclick="toggleMobileMenu(false); navigate('/directory');" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-obsidian hover:bg-sage-100">Find Suppliers</button>
+          <button onclick="toggleMobileMenu(false); navigate('/how-it-works');" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-obsidian hover:bg-sage-100">How It Works</button>
+          <button onclick="toggleMobileMenu(false); navigate('/trust');" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-obsidian hover:bg-sage-100">Trust &amp; Verification</button>
+          <button onclick="toggleMobileMenu(false); navigate('/for-suppliers');" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-obsidian hover:bg-sage-100">For Suppliers</button>
+          <div class="pt-3 mt-3 border-t border-sage-200 space-y-1">
+            <button onclick="toggleMobileMenu(false); navigate('/about');" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-sage-600 hover:bg-sage-100">About Wholsa</button>
+            <button onclick="toggleMobileMenu(false); navigate('/faq');" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-sage-600 hover:bg-sage-100">FAQ</button>
+            <button onclick="toggleMobileMenu(false); navigate('/contact');" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-sage-600 hover:bg-sage-100">Contact</button>
+          </div>
+        </nav>
+      </div>
+
+      <div class="pt-6 border-t border-sage-200 space-y-2.5">
+        <button onclick="toggleMobileMenu(false); navigate('/post-requirement');" class="w-full py-3 rounded-full bg-obsidian text-white text-sm font-semibold">
+          Post a Requirement
+        </button>
+        <button onclick="toggleMobileMenu(false); navigate('/for-suppliers');" class="w-full py-3 rounded-full border border-black/15 text-obsidian text-sm font-semibold">
+          List Your Business
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MAIN SPA CONTENT MOUNT
+       ======================================================================= -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- =======================================================================
+       WHOLSA.COM LIGHT EDITORIAL FOOTER + MAC SOCIAL ICONS
+       ======================================================================= -->
+  <footer class="bg-white border-t border-sage-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-sage-200">
+        <!-- Column 1: Brand + MAC Circular Social Icons -->
+        <div class="lg:col-span-4 space-y-4">
+          <button onclick="navigate('/')" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-[10px] bg-wholsaRed flex items-center justify-center shadow-sm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+                <path d="M12 1.5L13.9 8.4L20.2 4.8L16.3 10.8L22.8 12.6L16.2 14.3L19.8 20.4L13.7 16.5L12 22.8L10.3 16.5L4.2 20.4L7.8 14.3L1.2 12.6L7.7 10.8L3.8 4.8L10.1 8.4L12 1.5Z"/>
+              </svg>
+            </span>
+            <span class="font-display text-xl font-extrabold tracking-tight text-obsidian">Wholsa</span>
+          </button>
+          <p class="font-display text-lg font-bold text-obsidian leading-snug">
+            Better sourcing.<br />Better business.
+          </p>
+          <p class="text-sm text-sage-600 leading-relaxed max-w-xs">
+            A clearer way for Indian businesses to discover verified suppliers, request structured quotes, and compare options directly.
+          </p>
+          <!-- MAC-style Circular Social Icons -->
+          <div class="flex items-center gap-2.5 pt-2">
+            <button onclick="showToast('Wholsa Facebook page opens at launch')" aria-label="Facebook" class="w-9 h-9 rounded-full bg-sage-100 hover:bg-obsidian text-obsidian hover:text-white flex items-center justify-center transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+            </button>
+            <button onclick="showToast('Wholsa X (Twitter) feed opens at launch')" aria-label="X" class="w-9 h-9 rounded-full bg-sage-100 hover:bg-obsidian text-obsidian hover:text-white flex items-center justify-center transition-colors">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </button>
+            <button onclick="showToast('Wholsa LinkedIn profile opens at launch')" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-sage-100 hover:bg-obsidian text-obsidian hover:text-white flex items-center justify-center transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z"/></svg>
+            </button>
+            <button onclick="showToast('Wholsa Instagram opens at launch')" aria-label="Instagram" class="w-9 h-9 rounded-full bg-sage-100 hover:bg-obsidian text-obsidian hover:text-white flex items-center justify-center transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Column 2: Marketplace -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-display text-sm font-bold text-obsidian">Marketplace</h3>
+          <ul class="space-y-2.5 text-sm text-sage-600">
+            <li><button onclick="navigateToCategories()" class="hover:text-obsidian transition-colors">Categories</button></li>
+            <li><button onclick="navigate('/directory')" class="hover:text-obsidian transition-colors">Find Suppliers</button></li>
+            <li><button onclick="navigate('/post-requirement')" class="hover:text-obsidian transition-colors">Post a Requirement</button></li>
+            <li><button onclick="navigate('/how-it-works')" class="hover:text-obsidian transition-colors">How It Works</button></li>
+            <li><button onclick="navigate('/trust')" class="hover:text-obsidian transition-colors">Trust &amp; Verification</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Company -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-display text-sm font-bold text-obsidian">Company</h3>
+          <ul class="space-y-2.5 text-sm text-sage-600">
+            <li><button onclick="navigate('/about')" class="hover:text-obsidian transition-colors">About Wholsa</button></li>
+            <li><button onclick="navigate('/for-suppliers')" class="hover:text-obsidian transition-colors">For Suppliers</button></li>
+            <li><button onclick="navigate('/faq')" class="hover:text-obsidian transition-colors">FAQ</button></li>
+            <li><button onclick="navigate('/contact')" class="hover:text-obsidian transition-colors">Contact</button></li>
+            <li><button onclick="navigate('/privacy')" class="hover:text-obsidian transition-colors">Privacy (Draft)</button></li>
+            <li><button onclick="navigate('/terms')" class="hover:text-obsidian transition-colors">Terms (Draft)</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Start a Conversation -->
+        <div class="lg:col-span-4">
+          <div class="p-6 rounded-2xl bg-[#FAFAFA] border border-sage-200 space-y-3">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sage-500">Start a conversation</span>
+            <a href="mailto:hello@wholsa.com" class="block font-display text-xl font-bold text-obsidian hover:text-emerald-700 transition-colors">
+              hello@wholsa.com
+            </a>
+            <p class="text-xs sm:text-sm text-sage-600 leading-relaxed">
+              For buyer enquiries, early-access supplier onboarding, and corrections to published business records.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <button onclick="navigate('/contact')" class="px-4 py-2 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                Contact Desk
+              </button>
+              <button onclick="navigate('/for-suppliers')" class="px-4 py-2 rounded-full border border-black/15 bg-white hover:border-obsidian text-obsidian text-xs font-semibold transition-colors">
+                List Your Business
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Notice Strip -->
+      <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-sage-500">
+        <p>&copy; 2026 Wholsa. Early Access Public Website.</p>
+        <p>Sample supplier listings, indicative INR pricing, and verification records shown are illustrative.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-obsidian text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- =======================================================================
+       APPLICATION DATA, STATE & RENDERING ENGINE
+       ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. ILLUSTRATIVE MARKETPLACE DATA (INDIAN B2B SECTORS & SUPPLIERS)
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: 'packaging',
+        code: '01',
+        name: 'Packaging & Printing',
+        hubs: 'Ahmedabad · Sivakasi · Bhiwandi',
+        plants: '48 Plants',
+        desc: '5-ply corrugated shipping cartons, mono-cartons, BOPP tapes, and food-grade flexible pouches.',
+        tags: ['5-Ply Cartons', 'Kraft Mailers', 'Flexo Pouches'],
+        span: 'lg:col-span-6',
+        tint: 'from-emerald-50/90 via-white to-white border-emerald-200/70',
+        orb: 'bg-emerald-200/45',
+        bar: 'bg-emerald-600',
+        iconBg: 'bg-emerald-100 text-emerald-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>'
+      },
+      {
+        id: 'industrial',
+        code: '02',
+        name: 'Industrial & Machinery',
+        hubs: 'Pune MIDC · Coimbatore · Rajkot',
+        plants: '64 Plants',
+        desc: 'CNC turned brass & SS shafts, industrial valves, precision fasteners, and sheet-metal enclosures.',
+        tags: ['CNC Turning', 'SS Fasteners', 'Valves'],
+        span: 'lg:col-span-6',
+        tint: 'from-blue-50/90 via-white to-white border-blue-200/70',
+        orb: 'bg-blue-200/45',
+        bar: 'bg-blue-600',
+        iconBg: 'bg-blue-100 text-blue-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>'
+      },
+      {
+        id: 'electrical',
+        code: '03',
+        name: 'Electrical & Switchgear',
+        hubs: 'Peenya · Vadodara · Noida',
+        plants: '39 Plants',
+        desc: 'LT control panels, high-bay industrial LEDs, armoured copper cables, and busbar trunking.',
+        tags: ['LT Panels', 'High-Bay LEDs'],
+        span: 'lg:col-span-4',
+        tint: 'from-amber-50/90 via-white to-white border-amber-200/70',
+        orb: 'bg-amber-200/45',
+        bar: 'bg-amber-500',
+        iconBg: 'bg-amber-100 text-amber-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+      },
+      {
+        id: 'textiles',
+        code: '04',
+        name: 'Textiles & Uniforms',
+        hubs: 'Surat · Tiruppur · Ichalkaranji',
+        plants: '42 Plants',
+        desc: 'Combed cotton rolls, dyed twill, corporate workwear, and FR industrial safety fabrics.',
+        tags: ['Cotton Rolls', 'Workwear'],
+        span: 'lg:col-span-4',
+        tint: 'from-rose-50/90 via-white to-white border-rose-200/70',
+        orb: 'bg-rose-200/45',
+        bar: 'bg-rose-500',
+        iconBg: 'bg-rose-100 text-rose-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>'
+      },
+      {
+        id: 'chemicals',
+        code: '05',
+        name: 'Chemicals & Polymers',
+        hubs: 'Ankleshwar · Vapi · Dahej',
+        plants: '31 Plants',
+        desc: 'HDPE/PP regrind granules, industrial solvents, epoxy adhesives, and water-treatment chemicals.',
+        tags: ['HDPE Granules', 'Adhesives'],
+        span: 'lg:col-span-4',
+        tint: 'from-teal-50/90 via-white to-white border-teal-200/70',
+        orb: 'bg-teal-200/45',
+        bar: 'bg-teal-600',
+        iconBg: 'bg-teal-100 text-teal-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>'
+      },
+      {
+        id: 'logistics',
+        code: '06',
+        name: 'Logistics & Cold Chain',
+        hubs: 'Mumbai · Bhiwandi · Chennai',
+        plants: '27 Hubs',
+        desc: 'Pan-India FTL/PTL freight, temperature-controlled 3PL storage, and port customs clearance.',
+        tags: ['FTL Freight', 'Cold 3PL'],
+        span: 'lg:col-span-4',
+        tint: 'from-orange-50/90 via-white to-white border-orange-200/70',
+        orb: 'bg-orange-200/45',
+        bar: 'bg-orange-500',
+        iconBg: 'bg-orange-100 text-orange-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>'
+      },
+      {
+        id: 'construction',
+        code: '07',
+        name: 'Steel & Structural',
+        hubs: 'Raipur · Jamshedpur · Chennai',
+        plants: '34 Plants',
+        desc: 'Pre-engineered steel structures, galvanized roofing coils, industrial grating, and safety PPE.',
+        tags: ['PEB Steel', 'GI Coils'],
+        span: 'lg:col-span-4',
+        tint: 'from-violet-50/90 via-white to-white border-violet-200/70',
+        orb: 'bg-violet-200/45',
+        bar: 'bg-violet-600',
+        iconBg: 'bg-violet-100 text-violet-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h1"/><path d="M9 13h1"/><path d="M9 17h1"/></svg>'
+      },
+      {
+        id: 'services',
+        code: '08',
+        name: 'Industrial Services',
+        hubs: 'Delhi NCR · Bengaluru · Pune',
+        plants: '29 Firms',
+        desc: 'ISO 9001 & BIS compliance audits, NABL lab calibration, factory safety, and industrial IT AMC.',
+        tags: ['ISO & BIS', 'Calibration'],
+        span: 'lg:col-span-4',
+        tint: 'from-sky-50/90 via-white to-white border-sky-200/70',
+        orb: 'bg-sky-200/45',
+        bar: 'bg-sky-600',
+        iconBg: 'bg-sky-100 text-sky-800',
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>'
+      }
+    ];
+
+    const SUPPLIERS = [
+      {
+        id: 'deccan-precision',
+        name: 'Deccan Precision Works',
+        category: 'industrial',
+        categoryLabel: 'Industrial & Machinery',
+        type: 'Manufacturer',
+        city: 'Pune MIDC',
+        state: 'Maharashtra',
+        years: 14,
+        tier: 'tier3',
+        tierLabel: 'Tier 3 · On-Site Audited',
+        checkedDate: 'Audited Sep 2026',
+        gstin: '27AABCD4129K1Z4 (Illustrative)',
+        responseTime: 'Under 3 hrs',
+        priceDisplay: '₹145 / pc',
+        moq: '200 pcs',
+        leadTime: '10–14 days',
+        summary: 'CNC turned SS316 & brass shafts, hydraulic fittings, and custom machined auto components with CMM inspection.',
+        capabilities: ['5-Axis CNC Turning', 'VMC Milling', 'CMM Dimensional Report', 'ISO 9001:2015'],
+        catalog: [
+          { sku: 'DPW-SS316-01', item: 'CNC Turned SS316 Pump Shaft (25mm)', price: '₹145 – ₹190 / pc', moq: '200 pcs', lead: '12 days' },
+          { sku: 'DPW-BR-04', item: 'Precision Brass Hydraulic Coupling', price: '₹78 – ₹105 / pc', moq: '500 pcs', lead: '10 days' },
+          { sku: 'DPW-AL-09', item: 'Anodized Aluminum Sensor Housing', price: '₹260 – ₹340 / pc', moq: '150 pcs', lead: '14 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Sep 2026' },
+          { label: 'Udyam MSME & Bank Title Match', status: 'Confirmed Sep 2026' },
+          { label: 'On-Site Plant & CNC Bay Inspection', status: 'Audited Sep 2026 (Bhosari MIDC)' }
+        ]
+      },
+      {
+        id: 'saurashtra-packtech',
+        name: 'Saurashtra PackTech Industries',
+        category: 'packaging',
+        categoryLabel: 'Packaging & Printing',
+        type: 'Manufacturer',
+        city: 'Ahmedabad GIDC',
+        state: 'Gujarat',
+        years: 11,
+        tier: 'tier2',
+        tierLabel: 'Tier 2 · Business Verified',
+        checkedDate: 'Checked Nov 2026',
+        gstin: '24AAFCS8821P1Z8 (Illustrative)',
+        responseTime: 'Under 2 hrs',
+        priceDisplay: '₹34 / box',
+        moq: '500 units',
+        leadTime: '6–8 days',
+        summary: 'Automated 5-ply & 7-ply corrugated shipping cartons, custom flexo-printed kraft mailers, and export pallet boxes.',
+        capabilities: ['5-Ply & 7-Ply Corrugation', '4-Color Flexo Print', 'Bursting Strength Lab', 'FSC Kraft Stock'],
+        catalog: [
+          { sku: 'SPT-5P-18', item: '5-Ply 180 GSM Heavy Duty Export Carton', price: '₹34 – ₹46 / unit', moq: '500 units', lead: '7 days' },
+          { sku: 'SPT-KM-09', item: 'Custom Die-Cut E-Commerce Kraft Mailer', price: '₹18 – ₹25 / unit', moq: '1,000 units', lead: '6 days' },
+          { sku: 'SPT-PR-12', item: 'Moisture-Barrier Corrugated Partitions', price: '₹11 – ₹16 / set', moq: '2,000 sets', lead: '8 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Nov 2026' },
+          { label: 'Udyam MSME & Operating Premises', status: 'Confirmed Nov 2026 (Naroda GIDC)' },
+          { label: 'On-Site Factory Audit', status: 'Not yet scheduled' }
+        ]
+      },
+      {
+        id: 'voltaic-controls',
+        name: 'Voltaic Controls India',
+        category: 'electrical',
+        categoryLabel: 'Electrical & Switchgear',
+        type: 'Manufacturer',
+        city: 'Peenya, Bengaluru',
+        state: 'Karnataka',
+        years: 9,
+        tier: 'tier3',
+        tierLabel: 'Tier 3 · On-Site Audited',
+        checkedDate: 'Audited Oct 2026',
+        gstin: '29AABCV3309M1Z2 (Illustrative)',
+        responseTime: 'Under 4 hrs',
+        priceDisplay: '₹2,850 / unit',
+        moq: '25 units',
+        leadTime: '8–12 days',
+        summary: 'CPRI-tested LT switchgear panels, IP66 high-bay industrial LED fixtures, and copper busbar assemblies.',
+        capabilities: ['CPRI Type-Tested Panels', 'IP66 LED Assembly', 'Powder Coating Line', 'BIS Certified'],
+        catalog: [
+          { sku: 'VCI-HB-150', item: '150W IP66 Industrial High-Bay LED (140 lm/W)', price: '₹2,850 – ₹3,200 / unit', moq: '25 units', lead: '8 days' },
+          { sku: 'VCI-LT-400', item: '400A Compartmentalized PCC / MCC Panel', price: '₹1.45L – ₹2.10L / panel', moq: '1 panel', lead: '15 days' },
+          { sku: 'VCI-CB-02', item: 'Armoured 4-Core Copper Control Cable (100m)', price: '₹14,200 / coil', moq: '5 coils', lead: '5 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Oct 2026' },
+          { label: 'Udyam MSME & Bank Account Match', status: 'Confirmed Oct 2026' },
+          { label: 'On-Site Plant & Testing Bay Audit', status: 'Audited Oct 2026 (Peenya Phase II)' }
+        ]
+      },
+      {
+        id: 'narmada-looms',
+        name: 'Narmada Looms & Textiles',
+        category: 'textiles',
+        categoryLabel: 'Textiles & Uniforms',
+        type: 'Manufacturer',
+        city: 'Surat',
+        state: 'Gujarat',
+        years: 12,
+        tier: 'tier2',
+        tierLabel: 'Tier 2 · Business Verified',
+        checkedDate: 'Checked Oct 2026',
+        gstin: '24AAFCN6190R1Z5 (Illustrative)',
+        responseTime: 'Under 2 hrs',
+        priceDisplay: '₹165 / mtr',
+        moq: '300 meters',
+        leadTime: '7–10 days',
+        summary: 'Combed cotton twill, poly-cotton industrial uniform cloth, and flame-retardant workwear fabrics in bulk rolls.',
+        capabilities: ['Air-Jet Weaving', 'Reactive Vat Dyeing', 'Custom Pantone Shade', 'OEKO-TEX Mills'],
+        catalog: [
+          { sku: 'NLT-CT-240', item: '240 GSM Combed Cotton Uniform Twill', price: '₹165 – ₹195 / mtr', moq: '300 meters', lead: '7 days' },
+          { sku: 'NLT-FR-310', item: '310 GSM Flame-Retardant Workwear Fabric', price: '₹310 – ₹365 / mtr', moq: '500 meters', lead: '10 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Oct 2026' },
+          { label: 'Udyam MSME & Mill Address Match', status: 'Confirmed Oct 2026 (Sachin GIDC)' },
+          { label: 'On-Site Factory Audit', status: 'Not yet scheduled' }
+        ]
+      },
+      {
+        id: 'ankleshwar-polymers',
+        name: 'Ankleshwar Chem & Polymers',
+        category: 'chemicals',
+        categoryLabel: 'Chemicals & Polymers',
+        type: 'Manufacturer',
+        city: 'Ankleshwar',
+        state: 'Gujarat',
+        years: 16,
+        tier: 'tier3',
+        tierLabel: 'Tier 3 · On-Site Audited',
+        checkedDate: 'Audited Aug 2026',
+        gstin: '24AABCA9024D1Z9 (Illustrative)',
+        responseTime: 'Under 3 hrs',
+        priceDisplay: '₹92 / kg',
+        moq: '1,000 kg',
+        leadTime: '5–7 days',
+        summary: 'Blow-moulding HDPE granules, industrial epoxy bonding resins, and batch-certified COA chemical drums.',
+        capabilities: ['In-House MFI Testing', 'Batch COA Reports', '25kg & Jumbo Bags', 'GPCB Compliant'],
+        catalog: [
+          { sku: 'ACP-HDPE-01', item: 'Natural Blow-Moulding HDPE Granules', price: '₹92 – ₹104 / kg', moq: '1,000 kg', lead: '5 days' },
+          { sku: 'ACP-EPX-20', item: 'Two-Part Industrial Epoxy Adhesive (20kg)', price: '₹5,400 / drum', moq: '10 drums', lead: '7 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Aug 2026' },
+          { label: 'Udyam MSME & Bank Title Match', status: 'Confirmed Aug 2026' },
+          { label: 'On-Site Plant & Lab Inspection', status: 'Audited Aug 2026 (Ankleshwar GIDC)' }
+        ]
+      },
+      {
+        id: 'meridian-coldchain',
+        name: 'Meridian Freight & ColdChain',
+        category: 'logistics',
+        categoryLabel: 'Logistics & Cold Chain',
+        type: 'Service Provider',
+        city: 'Bhiwandi, Mumbai',
+        state: 'Maharashtra',
+        years: 10,
+        tier: 'tier2',
+        tierLabel: 'Tier 2 · Business Verified',
+        checkedDate: 'Checked Nov 2026',
+        gstin: '27AAECM7742B1Z1 (Illustrative)',
+        responseTime: 'Under 1 hr',
+        priceDisplay: '₹28 / km',
+        moq: '1 shipment',
+        leadTime: 'Same-day dispatch',
+        summary: 'Pan-India GPS-tracked FTL/PTL cargo corridors and 2°C–8°C pharma & food-grade cold storage hubs.',
+        capabilities: ['GPS Reefer Fleet', '2°C–8°C Cold Rooms', 'E-Way Bill Automation', 'Bonded 3PL'],
+        catalog: [
+          { sku: 'MFC-FTL-32', item: '32ft Multi-Axle Container FTL (West–South)', price: '₹28 – ₹34 / km', moq: '1 truck', lead: '24 hrs' },
+          { sku: 'MFC-CS-PL', item: 'Temperature-Controlled Pallet Storage', price: '₹1,150 / pallet / mo', moq: '20 pallets', lead: 'Immediate' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Nov 2026' },
+          { label: 'Warehouse Lease & Bank Match', status: 'Confirmed Nov 2026 (Bhiwandi)' },
+          { label: 'On-Site Facility Audit', status: 'Not yet scheduled' }
+        ]
+      },
+      {
+        id: 'sutlej-autoturn',
+        name: 'Sutlej AutoTurn & Fasteners',
+        category: 'industrial',
+        categoryLabel: 'Industrial & Machinery',
+        type: 'Manufacturer',
+        city: 'Ludhiana',
+        state: 'Punjab',
+        years: 8,
+        tier: 'tier1',
+        tierLabel: 'Tier 1 · GST Verified',
+        checkedDate: 'Checked Nov 2026',
+        gstin: '03AAJCS1488L1Z6 (Illustrative)',
+        responseTime: 'Under 5 hrs',
+        priceDisplay: '₹118 / kg',
+        moq: '250 kg',
+        leadTime: '7–10 days',
+        summary: 'High-tensile 8.8 & 10.9 hex bolts, zinc-plated stud fasteners, and cold-forged automotive hardware.',
+        capabilities: ['Cold Forging', 'Heat Treatment Furnace', 'Zinc & HDG Plating', 'DIN / IS Standards'],
+        catalog: [
+          { sku: 'SAF-HB-88', item: 'M12 High-Tensile 8.8 Hex Bolts (Zinc)', price: '₹118 – ₹135 / kg', moq: '250 kg', lead: '8 days' },
+          { sku: 'SAF-ST-10', item: 'Grade 10.9 Threaded Anchor Studs', price: '₹142 – ₹160 / kg', moq: '300 kg', lead: '10 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Nov 2026' },
+          { label: 'Udyam MSME & Bank Title Match', status: 'Pending submission' },
+          { label: 'On-Site Factory Audit', status: 'Not yet scheduled' }
+        ]
+      },
+      {
+        id: 'kalinga-structural',
+        name: 'Kalinga Structural Steel Co.',
+        category: 'construction',
+        categoryLabel: 'Steel & Structural',
+        type: 'Manufacturer',
+        city: 'Raipur',
+        state: 'Chhattisgarh',
+        years: 15,
+        tier: 'tier3',
+        tierLabel: 'Tier 3 · On-Site Audited',
+        checkedDate: 'Audited Oct 2026',
+        gstin: '22AABCK5501E1Z3 (Illustrative)',
+        responseTime: 'Under 4 hrs',
+        priceDisplay: '₹64 / kg',
+        moq: '5 MT',
+        leadTime: '12–16 days',
+        summary: 'Pre-engineered warehouse steel sheds, hot-dip galvanized grating, and custom heavy fabrication.',
+        capabilities: ['PEB Design & Fab', 'Shot Blasting & Primer', 'Ultrasonic Weld Test', 'Pan-India Erection'],
+        catalog: [
+          { sku: 'KSS-PEB-01', item: 'Fabricated PEB Primary Structural Columns', price: '₹64 – ₹72 / kg', moq: '5 MT', lead: '14 days' },
+          { sku: 'KSS-GR-30', item: 'Hot-Dip Galvanized Industrial Walkway Grating', price: '₹1,850 / sq.m', moq: '100 sq.m', lead: '10 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Oct 2026' },
+          { label: 'Udyam MSME & Bank Match', status: 'Confirmed Oct 2026' },
+          { label: 'On-Site Fabrication Yard Audit', status: 'Audited Oct 2026 (Urla Industrial Area)' }
+        ]
+      },
+      {
+        id: 'veritas-compliance',
+        name: 'Veritas Industrial Compliance',
+        category: 'services',
+        categoryLabel: 'Industrial Services',
+        type: 'Service Provider',
+        city: 'Delhi NCR',
+        state: 'Delhi NCR',
+        years: 7,
+        tier: 'tier1',
+        tierLabel: 'Tier 1 · GST Verified',
+        checkedDate: 'Checked Nov 2026',
+        gstin: '07AAECV4110N1Z0 (Illustrative)',
+        responseTime: 'Under 3 hrs',
+        priceDisplay: '₹35,000 / audit',
+        moq: 'Per project',
+        leadTime: '5–7 days',
+        summary: 'ISO 9001/14001 certification advisory, BIS ISI-mark licensing, and factory electrical safety audits.',
+        capabilities: ['ISO 9001 & 45001', 'BIS Licensing Desk', 'NABL Lab Liaison', 'Pan-India Auditors'],
+        catalog: [
+          { sku: 'VIC-ISO-9', item: 'ISO 9001:2015 Readiness & Certification Support', price: '₹35,000 – ₹55,000', moq: '1 plant', lead: '21 days' },
+          { sku: 'VIC-BIS-02', item: 'BIS ISI-Mark Application & Sample Coordination', price: '₹48,000 / product', moq: '1 SKU', lead: '30 days' }
+        ],
+        checks: [
+          { label: 'Active GSTIN & Legal Entity', status: 'Confirmed Nov 2026' },
+          { label: 'Business Premises & Bank Match', status: 'Pending submission' },
+          { label: 'On-Site Audit', status: 'Not applicable (Advisory)' }
+        ]
+      }
+    ];
+
+    const TESTIMONIALS = [
+      {
+        quote: '“Instead of chasing twelve WhatsApp threads for 5-ply export cartons, we posted one spec sheet and compared four Ahmedabad plants side by side—GST, MOQ, bursting strength, and landed cost in one view.”',
+        author: 'Raghavendra Kulkarni',
+        role: 'Head of Procurement · Mid-Market FMCG Co., Pune',
+        initials: 'RK',
+        outcome: '11% landed cost clarity'
+      },
+      {
+        quote: '“Knowing upfront whether a supplier had only a GST check or an actual on-site plant audit saved our engineering team two weeks of blind vendor screening.”',
+        author: 'Meenakshi Iyer',
+        role: 'Supply Chain Lead · Industrial Automation OEM, Bengaluru',
+        initials: 'MI',
+        outcome: '3× faster shortlist'
+      },
+      {
+        quote: '“Most B2B directories flood us with unverified retail enquiries. Structured RFQs with drawings, target MOQ, and delivery pincode mean our estimators quote serious buyers first.”',
+        author: 'Harshvardhan Patel',
+        role: 'Director · Corrugated Packaging Plant, Ahmedabad GIDC',
+        initials: 'HP',
+        outcome: 'Higher quote-to-PO ratio'
+      },
+      {
+        quote: '“Zero middleman commission lets us issue purchase orders directly to the factory on our standard 30-day credit terms while keeping every quote revision documented.”',
+        author: 'Siddharth Malhotra',
+        role: 'VP Operations · Electrical EPC Contractor, Delhi NCR',
+        initials: 'SM',
+        outcome: '0% PO commission'
+      },
+      {
+        quote: '“Clear verification boundaries are refreshing. Wholsa tells you what was checked and when—and reminds teams to still approve physical samples before releasing advances.”',
+        author: 'Ananya Deshmukh',
+        role: 'Sourcing Manager · Apparel Export House, Mumbai',
+        initials: 'AD',
+        outcome: 'Transparent risk scope'
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'How is Wholsa different from traditional B2B lead directories?',
+        a: 'Traditional directories sell the same vague enquiry to dozens of callers. Wholsa focuses on structured requirements (specs, MOQ, GST/delivery city), side-by-side quote comparison in ₹ INR, and explicit, date-stamped verification tiers with zero paid trust badges.'
+      },
+      {
+        q: 'Does Wholsa charge a commission on Purchase Orders?',
+        a: 'No. Buyers post requirements and compare quotations free of PO commissions. Once you select a supplier, you finalize samples, commercial terms, and Purchase Orders directly with them.'
+      },
+      {
+        q: 'What do the Tier 1, Tier 2, and Tier 3 verification labels actually mean?',
+        a: 'Tier 1 confirms an active GSTIN and legal entity name. Tier 2 adds Udyam MSME / incorporation and corporate bank title matching. Tier 3 adds a point-in-time on-site factory inspection logging active operations and core machinery. None of these replace physical sample approval or pre-dispatch QC.'
+      },
+      {
+        q: 'Are the supplier profiles currently shown on this website live?',
+        a: 'We are currently in Early Access ahead of our pan-India launch. Sample supplier listings, indicative INR pricing, and verification records displayed on this preview are illustrative to demonstrate how Wholsa works.'
+      },
+      {
+        q: 'How can manufacturers and service providers join Wholsa early?',
+        a: 'Visit the For Suppliers page and submit your company name, GSTIN, primary category, and industrial hub. Our onboarding desk reviews applications in batches ahead of launch.'
+      }
+    ];
+
+    const TRUST_TIER_DATA = {
+      tier1: {
+        id: 'tier1',
+        code: 'TIER 01',
+        name: 'GST Verified',
+        tagline: 'Baseline tax identity check',
+        dot: 'bg-orange-500',
+        activeBorder: 'border-orange-500 bg-orange-50/50',
+        badge: 'bg-orange-50 text-orange-800 border-orange-200',
+        accentBar: 'bg-orange-500',
+        sampleEntity: 'Sutlej AutoTurn & Fasteners · Ludhiana',
+        sampleDate: 'Checked Nov 2026',
+        checked: [
+          { title: 'Active GSTIN Status', detail: 'Matched against public GST portal as an active regular taxpayer.' },
+          { title: 'Legal Entity & Constitution', detail: 'Proprietorship, LLP, or Pvt. Ltd. legal name confirmed.' },
+          { title: 'Primary State Jurisdiction', detail: 'Registered state and filing cadence recorded on profile.' }
+        ],
+        notChecked: [
+          { title: 'Physical Plant & Machinery', detail: 'No on-site factory visit or equipment check completed.' },
+          { title: 'Batch Quality & Delivery SLA', detail: 'Always approve physical samples and sign a written PO.' }
+        ]
+      },
+      tier2: {
+        id: 'tier2',
+        code: 'TIER 02',
+        name: 'Business Verified',
+        tagline: 'Entity, MSME & premises match',
+        dot: 'bg-blue-600',
+        activeBorder: 'border-blue-600 bg-blue-50/50',
+        badge: 'bg-blue-50 text-blue-800 border-blue-200',
+        accentBar: 'bg-blue-600',
+        sampleEntity: 'Saurashtra PackTech · Ahmedabad',
+        sampleDate: 'Checked Nov 2026',
+        checked: [
+          { title: 'All Tier 1 GSTIN Checks', detail: 'Active GSTIN, legal name, and regular tax filing status.' },
+          { title: 'Udyam MSME / Incorporation Match', detail: 'Business registration certificate cross-checked with entity name.' },
+          { title: 'Operating Address & Bank Match', detail: 'Corporate bank account title & industrial premises verified.' }
+        ],
+        notChecked: [
+          { title: 'On-Site Machinery Audit', detail: 'Production line capacity is self-declared, not physically audited.' },
+          { title: 'Creditworthiness & Escrow', detail: 'Wholsa does not insure advance payments or underwrite credit.' }
+        ]
+      },
+      tier3: {
+        id: 'tier3',
+        code: 'TIER 03',
+        name: 'On-Site Audited',
+        tagline: 'Highest depth · Physical plant visit',
+        dot: 'bg-emerald-600',
+        activeBorder: 'border-emerald-600 bg-emerald-50/50',
+        badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        accentBar: 'bg-emerald-600',
+        sampleEntity: 'Deccan Precision Works · Pune MIDC',
+        sampleDate: 'Audited Sep 2026',
+        checked: [
+          { title: 'All Tier 1 & Tier 2 Checks', detail: 'Active GSTIN, Udyam MSME, legal entity, and bank title confirmed.' },
+          { title: 'Physical Factory Inspection', detail: 'On-site visit confirming active plant operations at the listed hub.' },
+          { title: 'Core Machinery & Capacity Logged', detail: 'Key production equipment photographed and logged at audit date.' }
+        ],
+        notChecked: [
+          { title: 'Per-Order Batch Quality', detail: 'Point-in-time plant audit does not replace pre-dispatch QC or lab tests.' },
+          { title: 'Commercial Terms & Timelines', detail: 'Delivery SLAs, warranties, and payment terms are governed by your PO.' }
+        ]
+      }
+    };
+
+    const HOW_STEPS = {
+      buyer: [
+        {
+          num: '01',
+          title: 'Search or describe once',
+          desc: 'Browse verified industrial suppliers or submit one structured brief with specifications, quantity, and delivery city.',
+          points: ['Category, GSM/grade & MOQ fields', 'Target delivery pincode & timeline', 'No repetitive phone calls'],
+          previewTag: 'STEP 01 · STRUCTURED BRIEF',
+          previewTitle: 'RFQ #WHL-2048 · 5-Ply Export Cartons',
+          previewHtml: `
+            <div class="space-y-3">
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-sage-50 border border-sage-200">
+                  <span class="block text-[10px] font-mono uppercase text-sage-500">Quantity</span>
+                  <span class="font-bold text-obsidian">2,500 units / mo</span>
+                </div>
+                <div class="p-3 rounded-xl bg-sage-50 border border-sage-200">
+                  <span class="block text-[10px] font-mono uppercase text-sage-500">Delivery Hub</span>
+                  <span class="font-bold text-obsidian">Pune, MH (411026)</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-sage-50 border border-sage-200 text-xs">
+                <span class="block text-[10px] font-mono uppercase text-sage-500 mb-1">Technical Spec</span>
+                <span class="font-semibold text-obsidian">18×14×12 in · 180 GSM Kraft · 18 BF · 2-color flexo print</span>
+              </div>
+              <div class="flex items-center justify-between pt-1 text-xs">
+                <span class="text-emerald-700 font-semibold">Matched to 4 verified packaging plants</span>
+                <span class="font-mono text-sage-500">ETA &lt; 4 hrs</span>
+              </div>
+            </div>
+          `
+        },
+        {
+          num: '02',
+          title: 'Compare the details side by side',
+          desc: 'Review unit price in ₹ INR, GST breakup, lead time, MOQ, and verification depth in one standardized table.',
+          points: ['Apples-to-apples ₹ INR landed cost', 'Visible GST, freight & lead times', 'Stamped verification tier per quote'],
+          previewTag: 'STEP 02 · QUOTE COMPARISON',
+          previewTitle: '3 Quotations Received · Ready to Compare',
+          previewHtml: `
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold text-obsidian block">Saurashtra PackTech</span>
+                  <span class="text-[11px] text-emerald-800 font-medium">Tier 2 Verified · 7 days lead</span>
+                </div>
+                <div class="text-right font-mono">
+                  <span class="font-bold text-obsidian block">₹34.50 / unit</span>
+                  <span class="text-[10px] text-sage-600">+18% GST · Ex-Ahmedabad</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-sage-200 flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold text-obsidian block">Sahyadri Box Works</span>
+                  <span class="text-[11px] text-blue-700 font-medium">Tier 3 Audited · 5 days lead</span>
+                </div>
+                <div class="text-right font-mono">
+                  <span class="font-bold text-obsidian block">₹36.80 / unit</span>
+                  <span class="text-[10px] text-sage-600">+18% GST · Delivered Pune</span>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-sage-200 flex items-center justify-between gap-2">
+                <div>
+                  <span class="font-bold text-obsidian block">Vapi Kraft Converters</span>
+                  <span class="text-[11px] text-orange-700 font-medium">Tier 1 GST · 9 days lead</span>
+                </div>
+                <div class="text-right font-mono">
+                  <span class="font-bold text-obsidian block">₹33.90 / unit</span>
+                  <span class="text-[10px] text-sage-600">+18% GST · Ex-Vapi</span>
+                </div>
+              </div>
+            </div>
+          `
+        },
+        {
+          num: '03',
+          title: 'Choose and connect directly',
+          desc: 'Shortlist your preferred plant, request physical samples, and issue your Purchase Order directly with 0% commission.',
+          points: ['Direct factory contact details', 'Negotiate credit & QC terms directly', 'Zero brokerage or PO commission'],
+          previewTag: 'STEP 03 · DIRECT HANDSHAKE',
+          previewTitle: 'Direct Supplier Connection Unlocked',
+          previewHtml: `
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-sage-50 border border-sage-200 flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-mono uppercase text-emerald-700 font-bold">Shortlisted Plant</span>
+                  <p class="font-bold text-sm text-obsidian">Saurashtra PackTech Industries</p>
+                  <p class="text-sage-600">Naroda GIDC, Ahmedabad · Est. 2015</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">0% Fee</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-2.5 rounded-xl bg-white border border-sage-200 text-center font-semibold text-obsidian">1. Approve Sample</div>
+                <div class="p-2.5 rounded-xl bg-white border border-sage-200 text-center font-semibold text-obsidian">2. Issue Direct PO</div>
+              </div>
+            </div>
+          `
+        }
+      ],
+      supplier: [
+        {
+          num: '01',
+          title: 'Build a structured plant profile',
+          desc: 'Publish your real manufacturing capabilities, MOQs, machinery list, and industrial hub so serious buyers find you.',
+          points: ['Showcase SKUs & indicative INR bands', 'List certifications (ISO, BIS, CPRI)', 'Highlight your industrial cluster'],
+          previewTag: 'SUPPLIER 01 · PLANT PROFILE',
+          previewTitle: 'Deccan Precision Works · Pune MIDC',
+          previewHtml: `
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-sage-50 border border-sage-200">
+                <span class="font-mono text-[10px] uppercase text-emerald-700 font-bold">Active Manufacturing Profile</span>
+                <p class="font-bold text-sm text-obsidian mt-0.5">5-Axis CNC Turning &amp; VMC Job Work</p>
+                <p class="text-sage-600 mt-1">Bhosari MIDC · MOQ 200 pcs · ISO 9001:2015</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-white border border-sage-200 font-semibold text-obsidian">SS316 Shafts</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-sage-200 font-semibold text-obsidian">Brass Fittings</span>
+                <span class="px-2.5 py-1 rounded-full bg-white border border-sage-200 font-semibold text-obsidian">CMM Lab</span>
+              </div>
+            </div>
+          `
+        },
+        {
+          num: '02',
+          title: 'Complete transparent verification',
+          desc: 'Start with GSTIN verification and upgrade to Business Verified or On-Site Audited—earned by evidence, never paid badges.',
+          points: ['Fast GSTIN & Udyam document check', 'Optional on-site plant audit', 'Clear date-stamped trust badge'],
+          previewTag: 'SUPPLIER 02 · VERIFICATION',
+          previewTitle: 'Verification Passport · Tier 3 Ready',
+          previewHtml: `
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between">
+                <span class="font-semibold text-obsidian">GSTIN &amp; Legal Entity</span>
+                <span class="font-mono text-emerald-800 font-bold">✓ Confirmed</span>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between">
+                <span class="font-semibold text-obsidian">Udyam MSME &amp; Bank Title</span>
+                <span class="font-mono text-emerald-800 font-bold">✓ Confirmed</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-sage-200 flex items-center justify-between">
+                <span class="font-semibold text-obsidian">On-Site Plant Inspection</span>
+                <span class="font-mono text-blue-700 font-bold">Scheduled</span>
+              </div>
+            </div>
+          `
+        },
+        {
+          num: '03',
+          title: 'Quote spec-ready B2B enquiries',
+          desc: 'Receive structured RFQs matching your category and MOQ, submit clean ₹ INR quotes, and close orders directly.',
+          points: ['No spam or retail single-unit calls', 'Standardized quote builder', 'Keep 100% of your order value'],
+          previewTag: 'SUPPLIER 03 · INCOMING RFQ',
+          previewTitle: 'New Spec-Ready RFQ Matched',
+          previewHtml: `
+            <div class="space-y-3 text-xs">
+              <div class="p-3.5 rounded-xl bg-sage-50 border border-sage-200">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-mono text-[10px] font-bold text-obsidian">RFQ #WHL-2091</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">High Fit</span>
+                </div>
+                <p class="font-bold text-obsidian">CNC Turned SS316 Pump Shafts · 600 pcs</p>
+                <p class="text-sage-600 mt-1">Buyer: Industrial Pump OEM · Coimbatore · Target: 14 days</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-obsidian text-white text-center font-semibold">
+                Submit Standardized ₹ INR Quote &rarr;
+              </div>
+            </div>
+          `
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      route: '/',
+      params: {},
+      testimonialIdx: 0,
+      trustTier: 'tier3',
+      howRole: 'buyer',
+      howStep: 0,
+      openHomeFaq: 0,
+      openFaqIdx: 0,
+      // Directory filters
+      searchQuery: '',
+      selectedCategory: 'all',
+      selectedState: 'all',
+      selectedTier: 'all',
+      sortBy: 'tier',
+      // Supplier profile tab
+      supplierTab: 'catalog',
+      // Post a Requirement 3-step wizard
+      rfqStep: 1,
+      rfqSubmitted: false,
+      rfqRef: '',
+      rfq: {
+        product: '',
+        category: 'packaging',
+        specs: '',
+        quantity: '',
+        unit: 'units',
+        budget: '',
+        city: 'Pune',
+        timeline: 'Within 15 days',
+        company: '',
+        contactName: '',
+        email: '',
+        phone: ''
+      },
+      // Supplier onboarding & Contact form flags
+      supplierApplied: false,
+      contactSent: false
+    };
+
+    // =========================================================================
+    // 3. UTILITIES & UI HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-msg');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3400);
+    }
+
+    function dismissClothBanner() {
+      const el = document.getElementById('coming-soon-cloth-wrap');
+      if (el) el.classList.add('hoisted');
+    }
+
+    function reopenClothBanner() {
+      const el = document.getElementById('coming-soon-cloth-wrap');
+      if (el) el.classList.remove('hoisted');
+    }
+
+    function toggleMobileMenu(show) {
+      const drawer = document.getElementById('mobile-drawer');
+      if (!drawer) return;
+      if (show) {
+        drawer.classList.remove('hidden');
+        drawer.setAttribute('aria-hidden', 'false');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function getTierMeta(tier) {
+      if (tier === 'tier3') return { dot: 'bg-emerald-600', text: 'text-emerald-800', bg: 'bg-emerald-50 border-emerald-200', short: 'Tier 3 · On-Site Audited' };
+      if (tier === 'tier2') return { dot: 'bg-blue-600', text: 'text-blue-800', bg: 'bg-blue-50 border-blue-200', short: 'Tier 2 · Business Verified' };
+      return { dot: 'bg-orange-500', text: 'text-orange-800', bg: 'bg-orange-50 border-orange-200', short: 'Tier 1 · GST Verified' };
+    }
+
+    function updateActiveNav() {
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const target = btn.getAttribute('data-nav');
+        const isActive = (target === state.route) || (target === '/directory' && state.route === '/supplier');
+        if (isActive) {
+          btn.classList.add('bg-obsidian', 'text-white');
+          btn.classList.remove('text-sage-600', 'hover:text-obsidian', 'hover:bg-black/[0.04]');
+        } else {
+          btn.classList.remove('bg-obsidian', 'text-white');
+          btn.classList.add('text-sage-600', 'hover:text-obsidian', 'hover:bg-black/[0.04]');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. ROUTER
+    // =========================================================================
+    function navigate(path, opts = {}) {
+      if (opts.category !== undefined) state.selectedCategory = opts.category;
+      if (opts.search !== undefined) state.searchQuery = opts.search;
+      if (opts.supplierId) {
+        state.params = { id: opts.supplierId };
+        state.supplierTab = 'catalog';
+        window.location.hash = '#/supplier/' + opts.supplierId;
+        state.route = '/supplier';
+      } else {
+        state.route = path;
+        window.location.hash = '#' + path;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateToCategories() {
+      if (state.route === '/') {
+        const el = document.getElementById('categories-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        state.route = '/';
+        window.location.hash = '#/';
+        render();
+        setTimeout(() => {
+          const el = document.getElementById('categories-section');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      }
+    }
+
+    function syncFromHash() {
+      const raw = window.location.hash.replace(/^#/, '') || '/';
+      if (raw.startsWith('/supplier/')) {
+        state.route = '/supplier';
+        state.params = { id: raw.replace('/supplier/', '') };
+      } else {
+        const valid = ['/', '/directory', '/how-it-works', '/trust', '/for-suppliers', '/post-requirement', '/about', '/faq', '/contact', '/privacy', '/terms'];
+        state.route = valid.includes(raw) ? raw : '/';
+      }
+      render();
+    }
+
+    // =========================================================================
+    // 5. REUSABLE COMPONENTS
+    // =========================================================================
+    function renderSupplierCard(s) {
+      const tm = getTierMeta(s.tier);
+      return `
+        <article
+          onclick="navigate('/supplier', { supplierId: '${s.id}' })"
+          class="mac-card group cursor-pointer bg-white rounded-[22px] border border-black/[0.07] p-6 sm:p-7 flex flex-col justify-between gap-6"
+        >
+          <div>
+            <!-- Top Status Dot + Location & Response -->
+            <div class="flex items-center justify-between gap-3 text-xs mb-5">
+              <span class="inline-flex items-center gap-2 font-semibold ${tm.text} truncate">
+                <span class="w-2.5 h-2.5 rounded-full ${tm.dot} shrink-0"></span>
+                <span class="truncate">${escapeHtml(tm.short)}</span>
+              </span>
+              <span class="font-mono text-[11px] text-sage-500 shrink-0">${escapeHtml(s.city)} &middot; ${escapeHtml(s.responseTime)}</span>
+            </div>
+
+            <!-- Supplier Title + Illustrative Pill -->
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-sage-500 mb-1">${escapeHtml(s.categoryLabel)} &middot; ${escapeHtml(s.type)}</p>
+                <h3 class="font-display text-xl sm:text-[22px] font-bold text-obsidian leading-snug tracking-[-0.02em] group-hover:text-emerald-700 transition-colors">
+                  ${escapeHtml(s.name)}
+                </h3>
+              </div>
+              <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-600 text-[10px] font-semibold uppercase tracking-wider">
+                Illustrative
+              </span>
+            </div>
+
+            <!-- B2B Micro-Specs Strip -->
+            <div class="mt-5 grid grid-cols-3 gap-2 py-3 px-3.5 rounded-2xl bg-[#FAFAFA] border border-sage-200/80 font-mono">
+              <div class="min-w-0">
+                <span class="block text-[10px] uppercase text-sage-500">Indicative</span>
+                <span class="block text-xs font-bold text-obsidian truncate mt-0.5">${escapeHtml(s.priceDisplay)}</span>
+              </div>
+              <div class="min-w-0 border-l border-sage-200 pl-2.5">
+                <span class="block text-[10px] uppercase text-sage-500">MOQ</span>
+                <span class="block text-xs font-bold text-obsidian truncate mt-0.5">${escapeHtml(s.moq)}</span>
+              </div>
+              <div class="min-w-0 border-l border-sage-200 pl-2.5">
+                <span class="block text-[10px] uppercase text-sage-500">Lead Time</span>
+                <span class="block text-xs font-bold text-obsidian truncate mt-0.5">${escapeHtml(s.leadTime)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAC Bottom Split Row: Summary + Signature Pill Arrow Button -->
+          <div class="flex items-end justify-between gap-4 pt-2">
+            <p class="text-sm text-sage-600 leading-relaxed line-clamp-2">
+              ${escapeHtml(s.summary)}
+            </p>
+            <span
+              class="shrink-0 w-12 h-9 rounded-full border border-black/15 bg-white text-obsidian group-hover:bg-obsidian group-hover:text-white group-hover:border-obsidian hover:!bg-emerald-600 hover:!border-emerald-600 flex items-center justify-center transition-all"
+              aria-hidden="true"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTrustPassportInner() {
+      const active = TRUST_TIER_DATA[state.trustTier] || TRUST_TIER_DATA.tier3;
+      const tiers = [TRUST_TIER_DATA.tier1, TRUST_TIER_DATA.tier2, TRUST_TIER_DATA.tier3];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Interactive 3-Tier Selector Stack -->
+          <div class="lg:col-span-4 space-y-3">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-sage-500 mb-2">Select Verification Depth</p>
+            ${tiers.map(t => {
+              const isSelected = t.id === active.id;
+              return `
+                <button
+                  onclick="setTrustTier('${t.id}')"
+                  class="w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 ${
+                    isSelected
+                      ? `${t.activeBorder} shadow-sm`
+                      : 'border-sage-200/90 bg-white hover:border-obsidian/25'
+                  }"
+                >
+                  <div class="flex items-center gap-3.5 min-w-0">
+                    <span class="w-3 h-3 rounded-full ${t.dot} shrink-0 ${isSelected ? 'ring-4 ring-white shadow-sm' : ''}"></span>
+                    <div class="min-w-0">
+                      <span class="block font-mono text-[10px] font-bold uppercase tracking-wider text-sage-500">${t.code}</span>
+                      <span class="block font-display text-base font-bold text-obsidian truncate">${t.name}</span>
+                      <span class="block text-xs text-sage-600 truncate mt-0.5">${t.tagline}</span>
+                    </div>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs font-semibold ${isSelected ? 'text-obsidian' : 'text-sage-400'}">
+                    ${isSelected ? 'Viewing' : '→'}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Right: Live Verification Passport Preview -->
+          <div class="lg:col-span-8 rounded-[22px] border border-sage-200 bg-[#FAFAFA] overflow-hidden">
+            <div class="h-1.5 w-full ${active.accentBar}"></div>
+
+            <!-- Passport Header -->
+            <div class="px-6 py-4 bg-white border-b border-sage-200/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${active.badge}">
+                  <span class="w-1.5 h-1.5 rounded-full ${active.dot}"></span>
+                  ${active.code} &middot; ${active.name}
+                </span>
+                <span class="hidden sm:inline text-xs font-medium text-sage-500">${escapeHtml(active.sampleEntity)}</span>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-sage-600 bg-sage-100 px-2.5 py-1 rounded-md">
+                ${escapeHtml(active.sampleDate)}
+              </span>
+            </div>
+
+            <!-- Side-by-Side Checked vs. Explicit Boundaries -->
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">✓</span>
+                  <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-800">Confirmed in This Tier</h3>
+                </div>
+                <div class="space-y-2.5">
+                  ${active.checked.map(item => `
+                    <div class="p-3.5 rounded-xl bg-white border border-emerald-200/70">
+                      <p class="text-sm font-bold text-obsidian">${escapeHtml(item.title)}</p>
+                      <p class="text-xs text-sage-600 leading-relaxed mt-0.5">${escapeHtml(item.detail)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-orange-100 text-orange-700 text-xs font-bold flex items-center justify-center">!</span>
+                  <h3 class="font-mono text-[11px] font-bold uppercase tracking-wider text-orange-800">Not Guaranteed (Buyer Scope)</h3>
+                </div>
+                <div class="space-y-2.5">
+                  ${active.notChecked.map(item => `
+                    <div class="p-3.5 rounded-xl bg-white border border-orange-200/70">
+                      <p class="text-sm font-bold text-obsidian">${escapeHtml(item.title)}</p>
+                      <p class="text-xs text-sage-600 leading-relaxed mt-0.5">${escapeHtml(item.detail)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHowItWorksInner() {
+      const steps = HOW_STEPS[state.howRole] || HOW_STEPS.buyer;
+      const activeStep = steps[state.howStep] || steps[0];
+
+      return `
+        <div class="flex flex-wrap items-center gap-2 mb-8">
+          <button
+            onclick="setHowRole('buyer')"
+            class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              state.howRole === 'buyer'
+                ? 'bg-obsidian text-white shadow-sm'
+                : 'bg-white border border-black/10 text-sage-600 hover:text-obsidian'
+            }"
+          >
+            For Buyers <span class="font-mono opacity-70 ml-1">[03]</span>
+          </button>
+          <button
+            onclick="setHowRole('supplier')"
+            class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              state.howRole === 'supplier'
+                ? 'bg-obsidian text-white shadow-sm'
+                : 'bg-white border border-black/10 text-sage-600 hover:text-obsidian'
+            }"
+          >
+            For Suppliers <span class="font-mono opacity-70 ml-1">[03]</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Clickable Steps Rail -->
+          <div class="lg:col-span-6 space-y-3.5">
+            ${steps.map((st, idx) => {
+              const active = idx === state.howStep;
+              return `
+                <button
+                  onclick="setHowStep(${idx})"
+                  class="w-full text-left p-5 sm:p-6 rounded-[22px] border transition-all ${
+                    active
+                      ? 'bg-white border-obsidian shadow-mac'
+                      : 'bg-white/70 border-black/[0.06] hover:bg-white hover:border-black/15'
+                  }"
+                >
+                  <div class="flex items-start gap-4">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 ${
+                      active ? 'bg-obsidian text-white' : 'bg-sage-100 text-sage-500'
+                    }">${st.num}</span>
+                    <div class="min-w-0">
+                      <h3 class="font-display text-lg sm:text-xl font-bold text-obsidian">${escapeHtml(st.title)}</h3>
+                      <p class="mt-1.5 text-sm text-sage-600 leading-relaxed">${escapeHtml(st.desc)}</p>
+                      ${active ? `
+                        <ul class="mt-4 pt-3.5 border-t border-sage-200/80 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                          ${st.points.map(p => `
+                            <li class="flex items-center gap-1.5 text-xs font-semibold text-obsidian">
+                              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0"></span>
+                              <span>${escapeHtml(p)}</span>
+                            </li>
+                          `).join('')}
+                        </ul>
+                      ` : ''}
+                    </div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Right: Synchronized Live UI Preview Card with MAC Dark Top Strip -->
+          <div class="lg:col-span-6">
+            <div class="bg-white rounded-[26px] border border-black/[0.07] shadow-mac overflow-hidden">
+              <div class="bg-[#0B0E11] text-white px-6 py-5 flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-400 font-semibold">${escapeHtml(activeStep.previewTag)}</span>
+                  <h4 class="font-display text-lg font-bold mt-1">${escapeHtml(activeStep.previewTitle)}</h4>
+                </div>
+                <span class="w-9 h-9 rounded-full bg-white/10 text-emerald-400 flex items-center justify-center font-mono text-xs font-bold shrink-0">
+                  ${activeStep.num}
+                </span>
+              </div>
+              <div class="p-6">
+                ${activeStep.previewHtml}
+              </div>
+              <div class="px-6 py-4 bg-[#FAFAFA] border-t border-sage-200/80 flex items-center justify-between gap-3">
+                <span class="text-xs text-sage-500 font-medium">Illustrative Wholsa workspace preview</span>
+                <button
+                  onclick="navigate('${state.howRole === 'buyer' ? '/post-requirement' : '/for-suppliers'}')"
+                  class="text-xs font-bold text-obsidian hover:text-emerald-700 transition-colors"
+                >
+                  ${state.howRole === 'buyer' ? 'Try Posting an RFQ →' : 'Start Supplier Onboarding →'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. PAGE RENDERERS
+    // =========================================================================
+    function renderHome() {
+      const t = TESTIMONIALS[state.testimonialIdx] || TESTIMONIALS[0];
+      const featured = SUPPLIERS.slice(0, 6);
+      const marqueeItems = [
+        '5-Ply Corrugated Boxes · Ahmedabad',
+        'CNC Turned SS316 Shafts · Pune MIDC',
+        'IP66 High-Bay LEDs · Peenya',
+        'Combed Cotton Twill · Surat',
+        'HDPE Blow-Mould Granules · Ankleshwar',
+        'Cold Chain 3PL · Bhiwandi',
+        'PEB Structural Steel · Raipur',
+        'ISO 9001 & BIS Audits · Delhi NCR'
+      ];
+
+      return `
+        <!-- ===============================================================
+             HERO SECTION — MAC BENTO COLLAGE
+             =============================================================== -->
+        <section class="relative pt-10 pb-14 lg:pt-14 lg:pb-20 overflow-hidden">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <!-- Left Column: Bold Headline, Search, Pill CTAs & Hubs -->
+              <div class="lg:col-span-6 space-y-7">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] shadow-sm">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span class="text-xs font-semibold text-obsidian">Sourcing for Indian Businesses &middot; Early Access</span>
+                </div>
+
+                <h1 class="font-display text-[40px] sm:text-5xl lg:text-[62px] xl:text-[68px] font-extrabold text-obsidian leading-[1.06] tracking-[-0.035em]">
+                  Better sourcing.<br />Better business.
+                </h1>
+
+                <p class="text-base sm:text-lg text-sage-600 leading-[1.65] max-w-xl">
+                  Discover verified Indian manufacturers, post one structured requirement, and compare standardized ₹ INR quotations side by side—with zero PO commission.
+                </p>
+
+                <!-- Compact Pill Search Bar -->
+                <form onsubmit="handleHeroSearch(event)" class="flex items-center bg-white rounded-full p-1.5 pl-4 sm:pl-5 border border-black/10 shadow-mac max-w-xl">
+                  <svg class="text-sage-400 shrink-0 mr-2.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input
+                    id="hero-search-input"
+                    type="text"
+                    placeholder="Search cartons, CNC shafts, switchgear, cotton..."
+                    class="w-full bg-transparent text-sm text-obsidian placeholder:text-sage-400 focus:outline-none py-2"
+                  />
+                  <button type="submit" class="shrink-0 px-5 py-2.5 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                    Search
+                  </button>
+                </form>
+
+                <!-- Primary & Secondary MAC CTAs -->
+                <div class="flex flex-wrap items-center gap-5 pt-1">
+                  <button
+                    onclick="navigate('/post-requirement')"
+                    class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-sm font-semibold shadow-md transition-colors"
+                  >
+                    Post a Requirement
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <button
+                    onclick="navigate('/directory')"
+                    class="text-sm font-bold text-obsidian underline underline-offset-4 decoration-obsidian/35 hover:text-emerald-700 transition-colors"
+                  >
+                    Browse Directory
+                  </button>
+                </div>
+
+                <!-- Industrial Hubs Trust Strip -->
+                <div class="pt-4 border-t border-black/[0.06] flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <span class="text-xs font-semibold text-sage-500">Key Industrial Hubs</span>
+                  <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs sm:text-sm font-bold text-obsidian/80">
+                    <span>Pune MIDC</span>
+                    <span>Ahmedabad GIDC</span>
+                    <span>Peenya Hub</span>
+                    <span>Surat</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: MAC 3-Card Bento Collage -->
+              <div class="lg:col-span-6">
+                <div class="grid grid-cols-12 gap-4 sm:gap-5">
+                  <!-- Card 1: Top-Left Arched Image Card + Floating Trend Badge -->
+                  <div class="col-span-7 relative">
+                    <div class="h-56 sm:h-64 rounded-[26px] rounded-tl-[110px] overflow-hidden bg-neutral-200 border border-black/[0.06] shadow-mac relative">
+                      <img
+                        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80"
+                        alt="Indian B2B industrial warehouse and logistics hub"
+                        class="w-full h-full object-cover"
+                        onerror="this.onerror=null; this.src='https://placehold.co/700x520/1F2937/FFFFFF?text=Indian+B2B+Supply+Hub';"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-obsidian/45 via-transparent to-transparent"></div>
+                      <span class="absolute bottom-3.5 left-4 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-obsidian">
+                        Verified Plants
+                      </span>
+                    </div>
+                    <!-- Floating Obsidian Trend Circle -->
+                    <div class="absolute -top-3 right-3 w-14 h-14 rounded-full bg-obsidian text-emerald-400 flex items-center justify-center shadow-xl border-4 border-[#FAFAFA]">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Light Matte Metric Card -->
+                  <div class="col-span-5 bg-[#EFEFEF] rounded-[26px] p-5 sm:p-6 flex flex-col justify-between border border-black/[0.05]">
+                    <div>
+                      <span class="font-display text-4xl sm:text-5xl font-extrabold text-obsidian tabular-nums tracking-tight">230+</span>
+                      <p class="mt-2.5 text-xs sm:text-sm text-sage-600 leading-snug font-medium">
+                        Illustrative industrial plants &amp; hubs mapped across 8 core B2B sectors
+                      </p>
+                    </div>
+                    <div class="pt-4">
+                      <div class="flex items-center justify-between text-[10px] font-mono font-bold text-sage-600 mb-1.5">
+                        <span>VERIFICATION DEPTH</span>
+                        <span>3 TIERS</span>
+                      </div>
+                      <div class="h-2 w-full rounded-full bg-black/10 overflow-hidden">
+                        <div class="h-full w-4/5 rounded-full bg-obsidian"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 3: Full-Width Dark Bar-Chart Card -->
+                  <div class="col-span-12 bg-[#0B0E11] text-white rounded-[26px] p-6 sm:p-7 shadow-mac flex flex-col sm:flex-row sm:items-end justify-between gap-6 relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none"></div>
+                    <div class="max-w-xs relative z-10">
+                      <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-emerald-400 mb-2">
+                        <span class="w-6 h-[1.5px] bg-emerald-400"></span>
+                        Standardized RFQs
+                      </div>
+                      <h2 class="font-display text-xl sm:text-2xl font-bold leading-snug tracking-tight">
+                        Compare Standardized Quotes &amp; Cut Landed Cost
+                      </h2>
+                      <p class="mt-2 text-xs text-white/65 leading-relaxed">
+                        Unit rate, GST, freight, and MOQ normalized in ₹ INR before you issue a PO.
+                      </p>
+                    </div>
+
+                    <!-- Animated 3-Bar Vertical Chart -->
+                    <div class="flex items-end gap-3 h-24 shrink-0 relative z-10">
+                      <div class="flex flex-col items-center gap-1.5">
+                        <div class="hero-bar w-9 sm:w-11 h-12 rounded-t-xl bg-emerald-500/35 border border-emerald-400/30"></div>
+                        <span class="font-mono text-[10px] text-white/55">Q1</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-1.5">
+                        <div class="hero-bar w-9 sm:w-11 h-16 rounded-t-xl bg-emerald-500/65 border border-emerald-400/40" style="animation-delay:0.12s"></div>
+                        <span class="font-mono text-[10px] text-white/65">Q2</span>
+                      </div>
+                      <div class="flex flex-col items-center gap-1.5">
+                        <div class="hero-bar w-9 sm:w-11 h-22 rounded-t-xl bg-emerald-400 shadow-lg shadow-emerald-500/25" style="height:82px; animation-delay:0.24s"></div>
+                        <span class="font-mono text-[10px] text-emerald-300 font-bold">Q3</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             POPULAR B2B CATEGORIES — TINTED ASYMMETRIC BENTO + MARQUEE
+             =============================================================== -->
+        <section id="categories-section" class="pt-10 pb-6 lg:pt-14 lg:pb-8">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                  Browse by Industry
+                </span>
+                <h2 class="mt-4 font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                  Popular B2B Categories
+                </h2>
+              </div>
+              <div class="max-w-md space-y-3">
+                <p class="text-[15px] text-sage-600 leading-[1.65]">
+                  Start with an industrial vertical, then narrow suppliers by state, minimum order quantity, and verification depth.
+                </p>
+                <button onclick="navigate('/directory', { category: 'all' })" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-black/15 hover:border-obsidian text-xs sm:text-sm font-semibold text-obsidian transition-colors">
+                  Explore Full Directory &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Asymmetric 12-Col Tinted Bento Mosaic -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+              ${CATEGORIES.map(c => `
+                <button
+                  onclick="navigate('/directory', { category: '${c.id}' })"
+                  class="${c.span} mac-card group relative text-left rounded-[24px] border bg-gradient-to-br ${c.tint} p-6 sm:p-7 overflow-hidden flex flex-col justify-between gap-5"
+                >
+                  <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full ${c.orb} blur-2xl group-hover:scale-125 transition-transform duration-500 pointer-events-none"></div>
+
+                  <div class="relative z-10 w-full">
+                    <div class="flex items-center justify-between gap-3 mb-5">
+                      <span class="w-11 h-11 rounded-2xl ${c.iconBg} flex items-center justify-center group-hover:-rotate-6 transition-transform">
+                        ${c.icon}
+                      </span>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full bg-white/90 border border-black/[0.06] font-mono text-[11px] font-bold text-obsidian">
+                          ${escapeHtml(c.plants)}
+                        </span>
+                        <span class="font-mono text-xs font-bold text-sage-400">${c.code}</span>
+                      </div>
+                    </div>
+
+                    <h3 class="font-display text-xl sm:text-[22px] font-bold text-obsidian tracking-[-0.02em]">
+                      ${escapeHtml(c.name)}
+                    </h3>
+                    <p class="mt-1 font-mono text-[11px] text-sage-500">${escapeHtml(c.hubs)}</p>
+                    <p class="mt-3 text-sm text-sage-600 leading-relaxed">
+                      ${escapeHtml(c.desc)}
+                    </p>
+                  </div>
+
+                  <div class="relative z-10 w-full flex items-center justify-between gap-3 pt-2">
+                    <div class="flex flex-wrap gap-1.5">
+                      ${c.tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-white/90 border border-black/[0.06] text-[11px] font-semibold text-sage-700">${escapeHtml(tag)}</span>`).join('')}
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white border border-black/10 group-hover:bg-obsidian group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                    </span>
+                  </div>
+
+                  <!-- Bottom Color Sweep Bar -->
+                  <div class="absolute bottom-0 left-0 h-1 w-0 group-hover:w-full ${c.bar} transition-all duration-300"></div>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Smoothly Scrolling Quick-Search & Industrial Hubs Marquee -->
+            <div class="marquee-wrap mt-7 overflow-hidden rounded-full bg-white border border-black/[0.07] py-2.5 px-2">
+              <div class="marquee-track gap-3">
+                ${[...marqueeItems, ...marqueeItems].map(item => `
+                  <button
+                    onclick="navigate('/directory', { search: '${escapeHtml(item.split(' · ')[0])}', category: 'all' })"
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FAFAFA] hover:bg-obsidian hover:text-white border border-sage-200 text-xs font-semibold text-obsidian whitespace-nowrap transition-colors"
+                  >
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    ${escapeHtml(item)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             FEATURED INDIAN SUPPLIERS (MAC EDITORIAL CARDS)
+             =============================================================== -->
+        <section class="py-10 lg:py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                  Illustrative Shortlist
+                </span>
+                <h2 class="mt-4 font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                  Featured Indian Suppliers
+                </h2>
+              </div>
+              <div class="max-w-md space-y-3">
+                <p class="text-[15px] text-sage-600 leading-[1.65]">
+                  Every listing highlights indicative ₹ INR pricing, minimum order quantities, industrial cluster, and exact verification depth upfront.
+                </p>
+                <button onclick="navigate('/directory')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                  View All 9 Suppliers &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              ${featured.map(renderSupplierCard).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TRUST & VERIFICATION — INTERACTIVE VERIFICATION PASSPORT
+             =============================================================== -->
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[28px] border border-black/[0.06] shadow-mac overflow-hidden">
+              <!-- Top Editorial Header Strip -->
+              <div class="p-6 sm:p-10 lg:p-12 pb-8 lg:pb-10 border-b border-sage-200/80 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-2xl">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-800">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                    Trust &amp; Verification Standard
+                  </span>
+                  <h2 class="mt-4 font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-obsidian leading-[1.1] tracking-[-0.03em]">
+                    Know what’s been checked.<br class="hidden sm:inline" /> And what hasn’t.
+                  </h2>
+                </div>
+                <div class="max-w-md space-y-4">
+                  <p class="text-[15px] text-sage-600 leading-[1.65]">
+                    No opaque paid trust seals. Select a verification tier below to inspect the exact checks stamped on a supplier profile—and the boundaries that remain yours.
+                  </p>
+                  <div class="flex flex-wrap items-center gap-4">
+                    <button onclick="navigate('/trust')" class="px-5 py-2.5 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                      Full Verification Policy &rarr;
+                    </button>
+                    <button onclick="navigate('/directory', { category: 'all' }); updateDirFilter('selectedTier', 'tier3');" class="text-xs sm:text-sm font-bold text-obsidian underline underline-offset-4 decoration-obsidian/35 hover:text-emerald-700 transition-colors">
+                      Browse Tier 3 Audited
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Tier Inspector Body -->
+              <div id="trust-passport-container" class="p-6 sm:p-10 lg:p-12">
+                ${renderTrustPassportInner()}
+              </div>
+
+              <!-- Bottom 3-Pillar Standard Strip -->
+              <div class="bg-[#FAFAFA] border-t border-sage-200/80 px-6 sm:px-10 lg:px-12 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-bold text-obsidian">100% Stamped Check Dates</p>
+                    <p class="text-[11px] text-sage-500">Every check displays its exact month &amp; year</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center shrink-0">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-bold text-obsidian">Zero Paid Trust Badges</p>
+                    <p class="text-[11px] text-sage-500">Tiers are earned by documents &amp; audits only</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center shrink-0">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-xs font-bold text-obsidian">Direct PO &middot; 0% Commission</p>
+                    <p class="text-[11px] text-sage-500">Buyers retain full QC &amp; commercial control</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             HOW WHOLSA WORKS — INTERACTIVE SPLIT SHOWCASE
+             =============================================================== -->
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                  How Wholsa Works
+                </span>
+                <h2 class="mt-4 font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                  From need to next step.
+                </h2>
+              </div>
+              <div class="max-w-md space-y-3">
+                <p class="text-[15px] text-sage-600 leading-[1.65]">
+                  Built to replace scattered phone calls and unformatted PDF quotes with a clean, repeatable Indian B2B sourcing flow.
+                </p>
+                <button onclick="navigate('/how-it-works')" class="text-xs sm:text-sm font-bold text-obsidian underline underline-offset-4 decoration-obsidian/35 hover:text-emerald-700 transition-colors">
+                  See Full Quote Comparison Matrix &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div id="how-works-container">
+              ${renderHowItWorksInner()}
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             ILLUSTRATIVE SOURCING OUTCOMES (MAC TESTIMONIAL CAROUSEL)
+             =============================================================== -->
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[28px] border border-black/[0.06] shadow-mac p-7 sm:p-12 lg:p-14 relative overflow-hidden">
+              <span class="absolute top-6 right-10 font-display text-[120px] leading-none font-extrabold text-black/[0.03] select-none pointer-events-none">“</span>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage-100 text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                  Illustrative Sourcing Outcomes
+                </span>
+                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
+                  ${escapeHtml(t.outcome)}
+                </span>
+              </div>
+
+              <blockquote class="font-display text-xl sm:text-2xl lg:text-[32px] font-semibold text-obsidian leading-[1.35] tracking-[-0.02em] max-w-4xl">
+                ${escapeHtml(t.quote)}
+              </blockquote>
+
+              <div class="mt-10 pt-7 border-t border-sage-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-full bg-obsidian text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                    ${escapeHtml(t.initials)}
+                  </div>
+                  <div>
+                    <p class="font-display text-base font-bold text-obsidian">${escapeHtml(t.author)}</p>
+                    <p class="text-xs sm:text-sm text-sage-600">${escapeHtml(t.role)}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-1.5">
+                    ${TESTIMONIALS.map((_, idx) => `
+                      <button
+                        onclick="setTestimonial(${idx})"
+                        aria-label="Slide ${idx + 1}"
+                        class="h-2 rounded-full transition-all ${idx === state.testimonialIdx ? 'w-6 bg-obsidian' : 'w-2 bg-sage-300 hover:bg-sage-400'}"
+                      ></button>
+                    `).join('')}
+                  </div>
+                  <span class="font-mono text-xs font-bold text-sage-500">0${state.testimonialIdx + 1}/0${TESTIMONIALS.length}</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="stepTestimonial(-1)" aria-label="Previous" class="w-10 h-10 rounded-full border border-black/15 hover:bg-obsidian hover:text-white flex items-center justify-center transition-colors">
+                      &larr;
+                    </button>
+                    <button onclick="stepTestimonial(1)" aria-label="Next" class="w-10 h-10 rounded-full bg-obsidian text-white hover:bg-emerald-700 flex items-center justify-center transition-colors">
+                      &rarr;
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             WHOLSA SOURCING FAQS (MAC 2-COLUMN SPLIT ACCORDION)
+             =============================================================== -->
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              <div class="lg:col-span-5 space-y-5">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                  Common Questions
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                  Wholsa Sourcing FAQs
+                </h2>
+                <p class="text-[15px] text-sage-600 leading-[1.65]">
+                  Straight answers on how verification tiers work, what happens when you post a requirement, and how suppliers join during Early Access.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <button onclick="navigate('/faq')" class="px-6 py-3 rounded-full bg-white border border-black/15 hover:border-obsidian text-sm font-semibold text-obsidian transition-colors">
+                    More Questions
+                  </button>
+                  <button onclick="navigate('/contact')" class="text-sm font-bold text-obsidian underline underline-offset-4 decoration-obsidian/35 hover:text-emerald-700 transition-colors">
+                    Contact Us
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 space-y-3" id="home-faq-list">
+                ${FAQS.slice(0, 4).map((f, idx) => {
+                  const open = state.openHomeFaq === idx;
+                  return `
+                    <div class="bg-white rounded-2xl border border-black/[0.07] overflow-hidden">
+                      <button
+                        onclick="toggleHomeFaq(${idx})"
+                        class="w-full px-6 py-5 text-left flex items-center justify-between gap-4"
+                      >
+                        <span class="font-display text-base sm:text-lg font-bold text-obsidian">${escapeHtml(f.q)}</span>
+                        <span class="w-8 h-8 rounded-full bg-sage-100 text-obsidian flex items-center justify-center shrink-0 font-bold text-lg leading-none">
+                          ${open ? '−' : '+'}
+                        </span>
+                      </button>
+                      ${open ? `
+                        <div class="px-6 pb-5 text-sm sm:text-[15px] text-sage-600 leading-[1.65] border-t border-sage-100 pt-3.5">
+                          ${escapeHtml(f.a)}
+                        </div>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             BOTTOM CONVERSION BAND — BUILT FOR INDIAN B2B TRADE
+             =============================================================== -->
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-[#020609] text-white rounded-[30px] p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+              <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+              <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div class="max-w-2xl space-y-4">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-300">
+                    Built for Indian B2B Trade
+                  </span>
+                  <h2 class="font-display text-3xl sm:text-4xl lg:text-[48px] font-extrabold leading-[1.08] tracking-[-0.03em]">
+                    Ready to source without the guesswork?
+                  </h2>
+                  <p class="text-sm sm:text-base text-white/70 leading-relaxed max-w-xl">
+                    Post a structured requirement in under 2 minutes or apply to list your manufacturing plant ahead of our pan-India launch.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+                  <button onclick="navigate('/post-requirement')" class="px-7 py-3.5 rounded-full bg-white hover:bg-emerald-400 text-obsidian text-sm font-bold transition-colors">
+                    Post a Requirement &rarr;
+                  </button>
+                  <button onclick="navigate('/for-suppliers')" class="px-7 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white text-sm font-semibold transition-colors">
+                    List Your Business
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // DIRECTORY PAGE (WITH LIVE IN-PLACE FILTERING)
+    // -------------------------------------------------------------------------
+    function getFilteredSuppliers() {
+      const q = (state.searchQuery || '').trim().toLowerCase();
+      let list = SUPPLIERS.filter(s => {
+        if (state.selectedCategory !== 'all' && s.category !== state.selectedCategory) return false;
+        if (state.selectedState !== 'all' && s.state !== state.selectedState) return false;
+        if (state.selectedTier !== 'all' && s.tier !== state.selectedTier) return false;
+        if (q) {
+          const hay = [s.name, s.categoryLabel, s.city, s.state, s.summary, ...s.capabilities, ...s.catalog.map(c => c.item)].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tierRank = { tier3: 3, tier2: 2, tier1: 1 };
+      if (state.sortBy === 'tier') list.sort((a, b) => tierRank[b.tier] - tierRank[a.tier]);
+      if (state.sortBy === 'years') list.sort((a, b) => b.years - a.years);
+      if (state.sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+      return list;
+    }
+
+    function renderDirectoryResults() {
+      const filtered = getFilteredSuppliers();
+      const countEl = document.getElementById('dir-count');
+      if (countEl) countEl.textContent = `Showing ${filtered.length} of ${SUPPLIERS.length} illustrative suppliers`;
+      if (!filtered.length) {
+        return `
+          <div class="bg-white rounded-[24px] border border-black/[0.07] p-12 text-center space-y-4">
+            <h3 class="font-display text-2xl font-bold text-obsidian">No matching suppliers found</h3>
+            <p class="text-sm text-sage-600 max-w-md mx-auto">Try clearing one of your filters or post a custom requirement so our team can match verified plants.</p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="resetDirFilters()" class="px-5 py-2.5 rounded-full border border-black/15 text-sm font-semibold text-obsidian hover:bg-sage-100">Reset Filters</button>
+              <button onclick="navigate('/post-requirement')" class="px-5 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold">Post a Requirement</button>
+            </div>
+          </div>
+        `;
+      }
+      return `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${filtered.map(renderSupplierCard).join('')}</div>`;
+    }
+
+    function renderDirectory() {
+      const states = [...new Set(SUPPLIERS.map(s => s.state))];
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div class="max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                  Supplier Directory &middot; Illustrative Preview
+                </span>
+                <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                  Find Indian Suppliers
+                </h1>
+              </div>
+              <p id="dir-count" class="font-mono text-xs font-semibold text-sage-600">
+                Showing ${getFilteredSuppliers().length} of ${SUPPLIERS.length} illustrative suppliers
+              </p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white rounded-[24px] border border-black/[0.07] shadow-mac p-5 sm:p-6 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+              <div class="lg:col-span-4">
+                <label class="block text-[11px] font-mono uppercase text-sage-500 mb-1">Search Products or Plants</label>
+                <input
+                  id="dir-search-input"
+                  type="text"
+                  value="${escapeHtml(state.searchQuery)}"
+                  oninput="handleDirSearchInput(this.value)"
+                  placeholder="e.g. corrugated, CNC, Pune..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm text-obsidian focus:outline-none focus:border-obsidian"
+                />
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-mono uppercase text-sage-500 mb-1">Category</label>
+                <select onchange="updateDirFilter('selectedCategory', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm text-obsidian">
+                  <option value="all" ${state.selectedCategory === 'all' ? 'selected' : ''}>All Sectors</option>
+                  ${CATEGORIES.map(c => `<option value="${c.id}" ${state.selectedCategory === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-mono uppercase text-sage-500 mb-1">State / Hub</label>
+                <select onchange="updateDirFilter('selectedState', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm text-obsidian">
+                  <option value="all" ${state.selectedState === 'all' ? 'selected' : ''}>All India</option>
+                  ${states.map(st => `<option value="${escapeHtml(st)}" ${state.selectedState === st ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-mono uppercase text-sage-500 mb-1">Verification</label>
+                <select onchange="updateDirFilter('selectedTier', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm text-obsidian">
+                  <option value="all" ${state.selectedTier === 'all' ? 'selected' : ''}>All Tiers</option>
+                  <option value="tier3" ${state.selectedTier === 'tier3' ? 'selected' : ''}>Tier 3 · On-Site Audited</option>
+                  <option value="tier2" ${state.selectedTier === 'tier2' ? 'selected' : ''}>Tier 2 · Business Verified</option>
+                  <option value="tier1" ${state.selectedTier === 'tier1' ? 'selected' : ''}>Tier 1 · GST Verified</option>
+                </select>
+              </div>
+              <div class="lg:col-span-2 flex items-end gap-2">
+                <div class="flex-1">
+                  <label class="block text-[11px] font-mono uppercase text-sage-500 mb-1">Sort By</label>
+                  <select onchange="updateDirFilter('sortBy', this.value)" class="w-full px-3 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm text-obsidian">
+                    <option value="tier" ${state.sortBy === 'tier' ? 'selected' : ''}>Verification Depth</option>
+                    <option value="years" ${state.sortBy === 'years' ? 'selected' : ''}>Years Active</option>
+                    <option value="name" ${state.sortBy === 'name' ? 'selected' : ''}>Name (A–Z)</option>
+                  </select>
+                </div>
+                <button onclick="resetDirFilters()" title="Reset filters" class="px-3 py-2.5 rounded-xl border border-sage-200 hover:bg-sage-100 text-xs font-semibold text-sage-600">
+                  Reset
+                </button>
+              </div>
+            </div>
+
+            <div id="dir-results-grid">
+              ${renderDirectoryResults()}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // SUPPLIER PROFILE PAGE
+    // -------------------------------------------------------------------------
+    function renderSupplierProfile() {
+      const s = SUPPLIERS.find(x => x.id === state.params.id) || SUPPLIERS[0];
+      const tm = getTierMeta(s.tier);
+
+      return `
+        <section class="py-10 lg:py-14">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <button onclick="navigate('/directory')" class="inline-flex items-center gap-2 text-sm font-bold text-sage-600 hover:text-obsidian transition-colors">
+              &larr; Back to Directory
+            </button>
+
+            <!-- Profile Header Card -->
+            <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-6 sm:p-10">
+              <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold ${tm.bg} ${tm.text}">
+                      <span class="w-2 h-2 rounded-full ${tm.dot}"></span>
+                      ${escapeHtml(s.tierLabel)}
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-600 text-xs font-semibold">Illustrative Profile</span>
+                    <span class="font-mono text-xs text-sage-500">${escapeHtml(s.checkedDate)}</span>
+                  </div>
+                  <h1 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-obsidian tracking-[-0.03em]">
+                    ${escapeHtml(s.name)}
+                  </h1>
+                  <p class="text-sm sm:text-base text-sage-600 leading-relaxed">${escapeHtml(s.summary)}</p>
+                  <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm font-medium text-obsidian">
+                    <span><strong>Hub:</strong> ${escapeHtml(s.city)}, ${escapeHtml(s.state)}</span>
+                    <span><strong>Active:</strong> ${s.years} years</span>
+                    <span><strong>Response:</strong> ${escapeHtml(s.responseTime)}</span>
+                    <span class="font-mono"><strong>GSTIN:</strong> ${escapeHtml(s.gstin)}</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap lg:flex-col gap-3 shrink-0">
+                  <button
+                    onclick="prefillRfqFromSupplier('${s.id}')"
+                    class="px-6 py-3.5 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-sm font-semibold transition-colors"
+                  >
+                    Request Quotation &rarr;
+                  </button>
+                  <button
+                    onclick="navigate('/trust')"
+                    class="px-6 py-3 rounded-full border border-black/15 hover:border-obsidian text-obsidian text-xs sm:text-sm font-semibold transition-colors"
+                  >
+                    What Does ${s.tier.toUpperCase()} Mean?
+                  </button>
+                </div>
+              </div>
+
+              <!-- Profile Tabs -->
+              <div class="mt-8 pt-6 border-t border-sage-200 flex flex-wrap gap-2">
+                ${[
+                  { id: 'catalog', label: 'Catalog & Indicative Pricing' },
+                  { id: 'capabilities', label: 'Capabilities & Capacity' },
+                  { id: 'verification', label: 'Verification Breakdown' }
+                ].map(tab => `
+                  <button
+                    onclick="setSupplierTab('${tab.id}')"
+                    class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                      state.supplierTab === tab.id ? 'bg-obsidian text-white' : 'bg-sage-100 text-sage-600 hover:text-obsidian'
+                    }"
+                  >${tab.label}</button>
+                `).join('')}
+              </div>
+
+              <!-- Tab Panels -->
+              <div class="mt-6">
+                ${state.supplierTab === 'catalog' ? `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="border-b border-sage-200 font-mono text-[11px] uppercase text-sage-500">
+                          <th class="py-3 pr-4">SKU</th>
+                          <th class="py-3 pr-4">Product / Service</th>
+                          <th class="py-3 pr-4">Indicative INR</th>
+                          <th class="py-3 pr-4">MOQ</th>
+                          <th class="py-3">Lead Time</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-sage-100 text-sm">
+                        ${s.catalog.map(c => `
+                          <tr>
+                            <td class="py-4 pr-4 font-mono text-xs text-sage-500">${escapeHtml(c.sku)}</td>
+                            <td class="py-4 pr-4 font-bold text-obsidian">${escapeHtml(c.item)}</td>
+                            <td class="py-4 pr-4 font-mono font-semibold text-obsidian">${escapeHtml(c.price)}</td>
+                            <td class="py-4 pr-4 font-mono text-xs text-sage-600">${escapeHtml(c.moq)}</td>
+                            <td class="py-4 font-mono text-xs text-sage-600">${escapeHtml(c.lead)}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                ` : state.supplierTab === 'capabilities' ? `
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    ${s.capabilities.map(cap => `
+                      <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-sage-200 flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">✓</span>
+                        <span class="font-semibold text-obsidian text-sm">${escapeHtml(cap)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <div class="space-y-3">
+                    ${s.checks.map(ch => `
+                      <div class="p-4 rounded-2xl bg-[#FAFAFA] border border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-obsidian">${escapeHtml(ch.label)}</span>
+                        <span class="font-mono text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">${escapeHtml(ch.status)}</span>
+                      </div>
+                    `).join('')}
+                    <p class="text-xs text-sage-500 pt-2">
+                      Note: Verification checks reflect status on the date stamped above and do not guarantee order quality, creditworthiness, or future delivery timelines.
+                    </p>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // HOW IT WORKS PAGE
+    // -------------------------------------------------------------------------
+    function renderHowItWorksPage() {
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+            <div class="max-w-3xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                How Wholsa Works
+              </span>
+              <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                Structured sourcing for buyers &amp; plants.
+              </h1>
+              <p class="mt-4 text-base sm:text-lg text-sage-600 leading-relaxed">
+                Explore each step for procurement teams and Indian manufacturers, plus how Wholsa normalizes quotations for faster decisions.
+              </p>
+            </div>
+
+            <div id="how-works-container">
+              ${renderHowItWorksInner()}
+            </div>
+
+            <!-- Standardized Quote Comparison Matrix -->
+            <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-6 sm:p-10">
+              <div class="mb-6">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">Illustrative Comparison Matrix</span>
+                <h2 class="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-obsidian">Side-by-Side ₹ INR Quotation View</h2>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-sage-200 font-mono text-[11px] uppercase text-sage-500">
+                      <th class="py-3 pr-4">Supplier</th>
+                      <th class="py-3 pr-4">Verification</th>
+                      <th class="py-3 pr-4">Unit Price</th>
+                      <th class="py-3 pr-4">GST &amp; Freight</th>
+                      <th class="py-3 pr-4">MOQ</th>
+                      <th class="py-3">Lead Time</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-sage-100">
+                    <tr>
+                      <td class="py-4 pr-4 font-bold text-obsidian">Saurashtra PackTech</td>
+                      <td class="py-4 pr-4 text-blue-700 font-semibold">Tier 2 Verified</td>
+                      <td class="py-4 pr-4 font-mono font-bold">₹34.50</td>
+                      <td class="py-4 pr-4 text-sage-600">+18% GST · Ex-Ahmedabad</td>
+                      <td class="py-4 pr-4 font-mono">500 units</td>
+                      <td class="py-4 font-mono">7 days</td>
+                    </tr>
+                    <tr class="bg-emerald-50/40">
+                      <td class="py-4 pr-4 font-bold text-obsidian">Deccan Packaging Unit</td>
+                      <td class="py-4 pr-4 text-emerald-700 font-semibold">Tier 3 Audited</td>
+                      <td class="py-4 pr-4 font-mono font-bold">₹36.20</td>
+                      <td class="py-4 pr-4 text-sage-600">+18% GST · Delivered Pune</td>
+                      <td class="py-4 pr-4 font-mono">500 units</td>
+                      <td class="py-4 font-mono">5 days</td>
+                    </tr>
+                    <tr>
+                      <td class="py-4 pr-4 font-bold text-obsidian">Vapi Kraft Converters</td>
+                      <td class="py-4 pr-4 text-orange-700 font-semibold">Tier 1 GST</td>
+                      <td class="py-4 pr-4 font-mono font-bold">₹33.90</td>
+                      <td class="py-4 pr-4 text-sage-600">+18% GST · Ex-Vapi</td>
+                      <td class="py-4 pr-4 font-mono">1,000 units</td>
+                      <td class="py-4 font-mono">9 days</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TRUST & VERIFICATION PAGE
+    // -------------------------------------------------------------------------
+    function renderTrustPage() {
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="max-w-3xl">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-800">
+                Trust &amp; Verification Policy
+              </span>
+              <h1 class="mt-4 font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                Transparent checks. Honest boundaries.
+              </h1>
+              <p class="mt-4 text-base sm:text-lg text-sage-600 leading-relaxed">
+                Every verification badge on Wholsa explains exactly which documents or physical plant checks were completed, the date they were verified, and what buyers must still validate before releasing funds.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-6 sm:p-10" id="trust-passport-container">
+              ${renderTrustPassportInner()}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white rounded-[24px] border border-black/[0.07] p-7 space-y-3">
+                <h2 class="font-display text-xl font-bold text-obsidian">Recommended Buyer Checklist</h2>
+                <ul class="space-y-2.5 text-sm text-sage-600">
+                  <li>• Always approve a physical sample or test certificate before bulk production.</li>
+                  <li>• Issue a written Purchase Order specifying tolerances, packing, and dispatch dates.</li>
+                  <li>• Verify the supplier’s GSTIN and bank details match the invoice on every order.</li>
+                </ul>
+              </div>
+              <div class="bg-white rounded-[24px] border border-black/[0.07] p-7 space-y-3">
+                <h2 class="font-display text-xl font-bold text-obsidian">Report an Inaccurate Record</h2>
+                <p class="text-sm text-sage-600 leading-relaxed">
+                  If a listed business has changed GST status, relocated, or misrepresented capabilities, email our Trust Desk at <a href="mailto:hello@wholsa.com" class="font-bold text-obsidian underline">hello@wholsa.com</a> for review.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // FOR SUPPLIERS PAGE
+    // -------------------------------------------------------------------------
+    function renderForSuppliers() {
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+              <div class="lg:col-span-6 space-y-6">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                  For Manufacturers, Wholesalers &amp; Service Providers
+                </span>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                  Make your business easier to choose.
+                </h1>
+                <p class="text-base sm:text-lg text-sage-600 leading-relaxed">
+                  Join Wholsa Early Access to publish your real capabilities, earn transparent GST &amp; plant verification, and receive spec-ready B2B enquiries without paying per-order commissions.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="p-5 rounded-2xl bg-white border border-black/[0.07]">
+                    <p class="font-display text-base font-bold text-obsidian">Spec-Ready RFQs</p>
+                    <p class="text-xs sm:text-sm text-sage-600 mt-1">Quantity, delivery city, and technical details included upfront.</p>
+                  </div>
+                  <div class="p-5 rounded-2xl bg-white border border-black/[0.07]">
+                    <p class="font-display text-base font-bold text-obsidian">0% PO Commission</p>
+                    <p class="text-xs sm:text-sm text-sage-600 mt-1">Invoice buyers directly under your own commercial terms.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-6 sm:p-9">
+                  ${state.supplierApplied ? `
+                    <div class="text-center py-8 space-y-4">
+                      <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+                      <h2 class="font-display text-2xl font-bold text-obsidian">Early-Access Application Previewed</h2>
+                      <p class="text-sm text-sage-600 max-w-md mx-auto">Thank you for previewing supplier onboarding. During our Early Access preview, no form data is transmitted or stored.</p>
+                      <button onclick="state.supplierApplied = false; render();" class="px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold">Submit Another Preview</button>
+                    </div>
+                  ` : `
+                    <h2 class="font-display text-2xl font-bold text-obsidian mb-1">Apply for Early-Access Listing</h2>
+                    <p class="text-xs text-sage-500 mb-6">Early Access Preview · No data is transmitted or stored</p>
+                    <form onsubmit="handleSupplierSubmit(event)" class="space-y-4">
+                      <div>
+                        <label class="block text-xs font-semibold text-obsidian mb-1">Legal Business Name *</label>
+                        <input required type="text" placeholder="e.g. Deccan Precision Works Pvt. Ltd." class="w-full px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label class="block text-xs font-semibold text-obsidian mb-1">GSTIN (15-digit) *</label>
+                          <input required type="text" placeholder="27AABCD1234K1Z5" class="w-full px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm font-mono focus:outline-none focus:border-obsidian" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-semibold text-obsidian mb-1">Primary Category *</label>
+                          <select class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm">
+                            ${CATEGORIES.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')}
+                          </select>
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label class="block text-xs font-semibold text-obsidian mb-1">Industrial Hub / City *</label>
+                          <input required type="text" placeholder="e.g. Pune MIDC" class="w-full px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-semibold text-obsidian mb-1">Work Email or Mobile *</label>
+                          <input required type="text" placeholder="sales@yourplant.in" class="w-full px-4 py-2.5 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                        </div>
+                      </div>
+                      <button type="submit" class="w-full py-3.5 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-sm font-semibold transition-colors">
+                        Preview Early-Access Application &rarr;
+                      </button>
+                    </form>
+                  `}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // POST A REQUIREMENT (3-STEP RFQ WIZARD + LIVE STICKY SUMMARY)
+    // -------------------------------------------------------------------------
+    function renderRfqSummaryHtml() {
+      const cat = CATEGORIES.find(c => c.id === state.rfq.category);
+      return `
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between gap-2 py-2 border-b border-sage-100">
+            <span class="text-sage-500">Item</span>
+            <span class="font-bold text-obsidian text-right">${escapeHtml(state.rfq.product || 'Not entered yet')}</span>
+          </div>
+          <div class="flex justify-between gap-2 py-2 border-b border-sage-100">
+            <span class="text-sage-500">Sector</span>
+            <span class="font-semibold text-obsidian">${escapeHtml(cat ? cat.name : 'Packaging')}</span>
+          </div>
+          <div class="flex justify-between gap-2 py-2 border-b border-sage-100">
+            <span class="text-sage-500">Quantity</span>
+            <span class="font-mono font-bold text-obsidian">${escapeHtml(state.rfq.quantity ? `${state.rfq.quantity} ${state.rfq.unit}` : '—')}</span>
+          </div>
+          <div class="flex justify-between gap-2 py-2 border-b border-sage-100">
+            <span class="text-sage-500">Delivery City</span>
+            <span class="font-semibold text-obsidian">${escapeHtml(state.rfq.city || '—')}</span>
+          </div>
+          <div class="flex justify-between gap-2 py-2">
+            <span class="text-sage-500">Timeline</span>
+            <span class="font-semibold text-obsidian">${escapeHtml(state.rfq.timeline || '—')}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPostRequirement() {
+      if (state.rfqSubmitted) {
+        return `
+          <section class="py-14 lg:py-20">
+            <div class="max-w-2xl mx-auto px-4">
+              <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-8 sm:p-12 text-center space-y-5">
+                <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-3xl font-bold">✓</div>
+                <span class="inline-block font-mono text-xs font-bold px-3 py-1 rounded-full bg-sage-100 text-obsidian">Reference: ${escapeHtml(state.rfqRef)}</span>
+                <h1 class="font-display text-3xl font-extrabold text-obsidian">Requirement Preview Ready</h1>
+                <p class="text-sm sm:text-base text-sage-600 leading-relaxed">
+                  Your structured brief for <strong>${escapeHtml(state.rfq.product || 'B2B Sourcing')}</strong> (${escapeHtml(state.rfq.quantity || 'TBD')} ${escapeHtml(state.rfq.unit)}) in <strong>${escapeHtml(state.rfq.city)}</strong> is formatted. During Early Access, no data is sent or stored.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 pt-3">
+                  <button onclick="resetRfq()" class="px-6 py-3 rounded-full bg-obsidian text-white text-sm font-semibold">Post Another Requirement</button>
+                  <button onclick="navigate('/directory')" class="px-6 py-3 rounded-full border border-black/15 text-obsidian text-sm font-semibold">Browse Suppliers</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">
+                Structured RFQ &middot; 0% Commission
+              </span>
+              <h1 class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                Post a Requirement
+              </h1>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Left: 3-Step Form -->
+              <div class="lg:col-span-8 bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-6 sm:p-9">
+                <!-- Progress Bar -->
+                <div class="mb-8">
+                  <div class="flex items-center justify-between text-xs font-mono font-bold text-sage-500 mb-2">
+                    <span class="${state.rfqStep >= 1 ? 'text-obsidian' : ''}">01 Specifications</span>
+                    <span class="${state.rfqStep >= 2 ? 'text-obsidian' : ''}">02 Volume &amp; Delivery</span>
+                    <span class="${state.rfqStep >= 3 ? 'text-obsidian' : ''}">03 Buyer Contact</span>
+                  </div>
+                  <div class="h-2 w-full rounded-full bg-sage-100 overflow-hidden">
+                    <div class="h-full bg-emerald-600 transition-all duration-300" style="width:${state.rfqStep * 33.33}%"></div>
+                  </div>
+                </div>
+
+                ${state.rfqStep === 1 ? `
+                  <div class="space-y-5">
+                    <div>
+                      <label class="block text-xs font-bold text-obsidian mb-1.5">Product or Service Needed *</label>
+                      <input type="text" value="${escapeHtml(state.rfq.product)}" oninput="updateRfqField('product', this.value)" placeholder="e.g. 5-Ply Corrugated Shipping Cartons (18x14x12 in)" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-obsidian mb-1.5">Industry Category</label>
+                      <select onchange="updateRfqField('category', this.value)" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm">
+                        ${CATEGORIES.map(c => `<option value="${c.id}" ${state.rfq.category === c.id ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-obsidian mb-1.5">Technical Specifications (Grade, GSM, Standards)</label>
+                      <textarea rows="3" oninput="updateRfqField('specs', this.value)" placeholder="Mention material grade, dimensions, tolerance, or certification requirements..." class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian">${escapeHtml(state.rfq.specs)}</textarea>
+                    </div>
+                    <div class="pt-2 flex justify-end">
+                      <button onclick="nextRfqStep(2)" class="px-7 py-3 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-sm font-semibold">
+                        Continue to Volume &rarr;
+                      </button>
+                    </div>
+                  </div>
+                ` : state.rfqStep === 2 ? `
+                  <div class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Estimated Quantity *</label>
+                        <input type="text" value="${escapeHtml(state.rfq.quantity)}" oninput="updateRfqField('quantity', this.value)" placeholder="e.g. 2,000" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Unit</label>
+                        <select onchange="updateRfqField('unit', this.value)" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm">
+                          ${['units', 'pcs', 'kg', 'MT', 'meters', 'sets'].map(u => `<option value="${u}" ${state.rfq.unit === u ? 'selected' : ''}>${u}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Delivery City *</label>
+                        <input type="text" value="${escapeHtml(state.rfq.city)}" oninput="updateRfqField('city', this.value)" placeholder="e.g. Pune, Bengaluru, Mumbai" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Target Timeline</label>
+                        <select onchange="updateRfqField('timeline', this.value)" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm">
+                          ${['Immediate (Under 7 days)', 'Within 15 days', 'Within 30 days', 'Recurring Monthly Contract'].map(tl => `<option value="${tl}" ${state.rfq.timeline === tl ? 'selected' : ''}>${tl}</option>`).join('')}
+                        </select>
+                      </div>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between">
+                      <button onclick="state.rfqStep = 1; render();" class="px-5 py-3 rounded-full border border-black/15 text-sm font-semibold text-obsidian">&larr; Back</button>
+                      <button onclick="nextRfqStep(3)" class="px-7 py-3 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-sm font-semibold">Continue to Contact &rarr;</button>
+                    </div>
+                  </div>
+                ` : `
+                  <div class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Company Name *</label>
+                        <input type="text" value="${escapeHtml(state.rfq.company)}" oninput="updateRfqField('company', this.value)" placeholder="Your Business Name" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Your Name *</label>
+                        <input type="text" value="${escapeHtml(state.rfq.contactName)}" oninput="updateRfqField('contactName', this.value)" placeholder="Procurement / Buyer Name" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Business Email *</label>
+                        <input type="email" value="${escapeHtml(state.rfq.email)}" oninput="updateRfqField('email', this.value)" placeholder="procurement@company.in" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                      </div>
+                      <div>
+                        <label class="block text-xs font-bold text-obsidian mb-1.5">Mobile Number</label>
+                        <input type="tel" value="${escapeHtml(state.rfq.phone)}" oninput="updateRfqField('phone', this.value)" placeholder="+91 98XXX XXXXX" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                      </div>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between">
+                      <button onclick="state.rfqStep = 2; render();" class="px-5 py-3 rounded-full border border-black/15 text-sm font-semibold text-obsidian">&larr; Back</button>
+                      <button onclick="submitRfq()" class="px-7 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Preview Quote Request &rarr;</button>
+                    </div>
+                  </div>
+                `}
+              </div>
+
+              <!-- Right: Live Sticky Summary -->
+              <div class="lg:col-span-4 bg-white rounded-[24px] border border-black/[0.07] shadow-mac p-6 lg:sticky lg:top-24">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-700">Live RFQ Brief</span>
+                <h2 class="font-display text-lg font-bold text-obsidian mt-1 mb-4">Requirement Summary</h2>
+                <div id="rfq-live-summary">
+                  ${renderRfqSummaryHtml()}
+                </div>
+                <p class="mt-5 pt-4 border-t border-sage-200 text-xs text-sage-500">
+                  Early Access Preview: submitting shows a formatted confirmation screen; no data is stored.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // ABOUT, FAQ, CONTACT, PRIVACY & TERMS PAGES
+    // -------------------------------------------------------------------------
+    function renderAbout() {
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">About Wholsa</span>
+              <h1 class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">
+                Built to make Indian B2B sourcing clearer.
+              </h1>
+            </div>
+            <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-7 sm:p-10 space-y-5 text-sage-600 text-base leading-[1.7]">
+              <p>Procurement teams across India spend too much time sorting through unverified phone numbers, vague WhatsApp messages, and inconsistent quotation formats. On the other side, capable factories waste estimator hours on low-intent retail enquiries.</p>
+              <p><strong>Wholsa</strong> is being built around three simple principles: structured requirements upfront, apples-to-apples ₹ INR quotation comparison, and date-stamped verification tiers that clearly state both what was checked and what remains outside platform scope.</p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFaqPage() {
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">Help Center</span>
+              <h1 class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">Frequently Asked Questions</h1>
+            </div>
+            <div class="space-y-3">
+              ${FAQS.map((f, idx) => {
+                const open = state.openFaqIdx === idx;
+                return `
+                  <div class="bg-white rounded-2xl border border-black/[0.07] overflow-hidden">
+                    <button onclick="state.openFaqIdx = state.openFaqIdx === ${idx} ? -1 : ${idx}; render();" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                      <span class="font-display text-base sm:text-lg font-bold text-obsidian">${escapeHtml(f.q)}</span>
+                      <span class="w-8 h-8 rounded-full bg-sage-100 text-obsidian flex items-center justify-center shrink-0 font-bold">${open ? '−' : '+'}</span>
+                    </button>
+                    ${open ? `<div class="px-6 pb-5 text-sm sm:text-[15px] text-sage-600 leading-[1.65] border-t border-sage-100 pt-3.5">${escapeHtml(f.a)}</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderContact() {
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">Contact Desk</span>
+              <h1 class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">Start a conversation.</h1>
+              <p class="mt-3 text-base text-sage-600">Reach us directly at <a href="mailto:hello@wholsa.com" class="font-bold text-obsidian underline">hello@wholsa.com</a> or preview a message below.</p>
+            </div>
+            <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-7 sm:p-10">
+              ${state.contactSent ? `
+                <div class="text-center py-6 space-y-4">
+                  <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto font-bold text-xl">✓</div>
+                  <h2 class="font-display text-2xl font-bold text-obsidian">Message Previewed</h2>
+                  <p class="text-sm text-sage-600">During Early Access, messages are previewed locally. For direct enquiries, email hello@wholsa.com.</p>
+                  <button onclick="state.contactSent = false; render();" class="px-5 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold">Send Another</button>
+                </div>
+              ` : `
+                <form onsubmit="event.preventDefault(); state.contactSent = true; showToast('Message previewed successfully'); render();" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input required type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                    <input required type="email" placeholder="Work Email" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian" />
+                  </div>
+                  <textarea required rows="4" placeholder="How can our team help?" class="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-sage-200 text-sm focus:outline-none focus:border-obsidian"></textarea>
+                  <button type="submit" class="px-7 py-3 rounded-full bg-obsidian hover:bg-emerald-700 text-white text-sm font-semibold">Send Message &rarr;</button>
+                </form>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLegal(title, tag, bodyHtml) {
+      return `
+        <section class="py-12 lg:py-16">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold uppercase tracking-[0.08em] text-obsidian">${escapeHtml(tag)}</span>
+              <h1 class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-obsidian leading-[1.08] tracking-[-0.03em]">${escapeHtml(title)}</h1>
+            </div>
+            <div class="bg-white rounded-[28px] border border-black/[0.07] shadow-mac p-7 sm:p-10 space-y-5 text-sage-600 text-sm sm:text-base leading-[1.75]">
+              ${bodyHtml}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPrivacy() {
+      return renderLegal('Privacy Policy (Draft)', 'Legal · Early Access Draft', `
+        <p><strong>Effective Status:</strong> This is a pre-launch draft policy for the Wholsa Early Access public website. No personal or business form inputs submitted on this preview are transmitted to external servers or stored in a database.</p>
+        <p><strong>Planned Data Practices:</strong> Once live, Wholsa will collect only the business contact details, GSTIN/Udyam documentation, and structured RFQ specifications required to match Indian buyers with verified suppliers.</p>
+        <p><strong>No Unsolicited Lead Resale:</strong> Wholsa is designed to share requirement briefs only with relevant, matched suppliers rather than broadcasting buyer phone numbers to unverified third-party brokers.</p>
+        <p><strong>Questions:</strong> For privacy enquiries or data removal requests, contact <a href="mailto:hello@wholsa.com" class="font-bold text-obsidian underline">hello@wholsa.com</a>.</p>
+      `);
+    }
+
+    function renderTerms() {
+      return renderLegal('Terms of Use (Draft)', 'Legal · Early Access Draft', `
+        <p><strong>Illustrative Preview Notice:</strong> All supplier profiles, indicative ₹ INR pricing, GSTINs, and verification dates displayed on this Early Access website are illustrative examples demonstrating how Wholsa presents B2B information.</p>
+        <p><strong>Verification Scope &amp; Limits:</strong> Wholsa verification tiers confirm specific business records or point-in-time on-site observations as of the date stamped. Verification does not constitute a warranty of product quality, delivery timelines, or financial solvency.</p>
+        <p><strong>Direct Commercial Agreements:</strong> Buyers and suppliers negotiate samples, credit terms, warranties, and Purchase Orders directly. Wholsa charges 0% commission on Purchase Orders and is not a party to buyer-supplier contracts.</p>
+      `);
+    }
+
+    // =========================================================================
+    // 7. INTERACTION HANDLERS
+    // =========================================================================
+    function setTrustTier(tierId) {
+      state.trustTier = tierId;
+      const el = document.getElementById('trust-passport-container');
+      if (el) {
+        el.innerHTML = renderTrustPassportInner();
+      } else {
+        render();
+      }
+    }
+
+    function setHowRole(role) {
+      state.howRole = role;
+      state.howStep = 0;
+      const el = document.getElementById('how-works-container');
+      if (el) {
+        el.innerHTML = renderHowItWorksInner();
+      } else {
+        render();
+      }
+    }
+
+    function setHowStep(idx) {
+      state.howStep = idx;
+      const el = document.getElementById('how-works-container');
+      if (el) {
+        el.innerHTML = renderHowItWorksInner();
+      } else {
+        render();
+      }
+    }
+
+    function handleHeroSearch(event) {
+      event.preventDefault();
+      const input = document.getElementById('hero-search-input');
+      const query = input ? input.value.trim() : '';
+      navigate('/directory', { search: query, category: 'all' });
+    }
+
+    function handleDirSearchInput(val) {
+      state.searchQuery = val;
+      const grid = document.getElementById('dir-results-grid');
+      if (grid) {
+        grid.innerHTML = renderDirectoryResults();
+      }
+    }
+
+    function updateDirFilter(key, val) {
+      state[key] = val;
+      const grid = document.getElementById('dir-results-grid');
+      if (state.route === '/directory' && grid) {
+        grid.innerHTML = renderDirectoryResults();
+      }
+    }
+
+    function resetDirFilters() {
+      state.searchQuery = '';
+      state.selectedCategory = 'all';
+      state.selectedState = 'all';
+      state.selectedTier = 'all';
+      state.sortBy = 'tier';
+      render();
+    }
+
+    function setTestimonial(idx) {
+      state.testimonialIdx = idx;
+      render();
+    }
+
+    function stepTestimonial(delta) {
+      const len = TESTIMONIALS.length;
+      state.testimonialIdx = (state.testimonialIdx + delta + len) % len;
+      render();
+    }
+
+    function toggleHomeFaq(idx) {
+      state.openHomeFaq = state.openHomeFaq === idx ? -1 : idx;
+      render();
+    }
+
+    function setSupplierTab(tab) {
+      state.supplierTab = tab;
+      render();
+    }
+
+    function prefillRfqFromSupplier(id) {
+      const s = SUPPLIERS.find(x => x.id === id);
+      if (s) {
+        state.rfq.category = s.category;
+        state.rfq.product = (s.catalog && s.catalog[0]) ? s.catalog[0].item : s.categoryLabel;
+      }
+      state.rfqStep = 1;
+      state.rfqSubmitted = false;
+      showToast('Pre-filled RFQ from supplier catalog');
+      navigate('/post-requirement');
+    }
+
+    function handleSupplierSubmit(event) {
+      event.preventDefault();
+      state.supplierApplied = true;
+      showToast('Early-access application previewed');
+      render();
+    }
+
+    function updateRfqField(field, val) {
+      state.rfq[field] = val;
+      const summary = document.getElementById('rfq-live-summary');
+      if (summary) {
+        summary.innerHTML = renderRfqSummaryHtml();
+      }
+    }
+
+    function nextRfqStep(step) {
+      if (step === 2 && !state.rfq.product.trim()) {
+        showToast('Please enter the product or service you need.');
+        return;
+      }
+      if (step === 3 && (!state.rfq.quantity.trim() || !state.rfq.city.trim())) {
+        showToast('Please enter estimated quantity and delivery city.');
+        return;
+      }
+      state.rfqStep = step;
+      render();
+    }
+
+    function submitRfq() {
+      if (!state.rfq.company.trim() || !state.rfq.contactName.trim() || !state.rfq.email.trim()) {
+        showToast('Please fill in company name, contact name, and business email.');
+        return;
+      }
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      state.rfqRef = 'WHL-' + rand;
+      state.rfqSubmitted = true;
+      showToast('Quote request preview generated');
+      render();
+    }
+
+    function resetRfq() {
+      state.rfqStep = 1;
+      state.rfqSubmitted = false;
+      state.rfq.product = '';
+      state.rfq.specs = '';
+      state.rfq.quantity = '';
+      render();
+    }
+
+    // =========================================================================
+    // 8. MAIN RENDERER & BOOTSTRAP
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      try {
+        let html = '';
+        switch (state.route) {
+          case '/':
+            html = renderHome();
+            break;
+          case '/directory':
+            html = renderDirectory();
+            break;
+          case '/supplier':
+            html = renderSupplierProfile();
+            break;
+          case '/how-it-works':
+            html = renderHowItWorksPage();
+            break;
+          case '/trust':
+            html = renderTrustPage();
+            break;
+          case '/for-suppliers':
+            html = renderForSuppliers();
+            break;
+          case '/post-requirement':
+            html = renderPostRequirement();
+            break;
+          case '/about':
+            html = renderAbout();
+            break;
+          case '/faq':
+            html = renderFaqPage();
+            break;
+          case '/contact':
+            html = renderContact();
+            break;
+          case '/privacy':
+            html = renderPrivacy();
+            break;
+          case '/terms':
+            html = renderTerms();
+            break;
+          default:
+            html = renderHome();
+        }
+        root.innerHTML = html;
+        updateActiveNav();
+      } catch (err) {
+        console.error('Wholsa render error:', err);
+        root.innerHTML = `
+          <div class="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
+            <h1 class="font-display text-2xl font-bold text-obsidian">Something went wrong</h1>
+            <p class="text-sm text-sage-600">We hit an unexpected display error. Click below to reload the home view.</p>
+            <button onclick="navigate('/')" class="px-6 py-2.5 rounded-full bg-obsidian text-white text-sm font-semibold">Return Home</button>
+          </div>
+        `;
+      }
+    }
+
+    window.addEventListener('hashchange', syncFromHash);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncFromHash);
+    } else {
+      syncFromHash();
+    }
+  </script>
+</body>
+</html>
